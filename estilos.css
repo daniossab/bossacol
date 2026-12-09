@@ -636,3 +636,33 @@ input, select, textarea { caret-color: var(--lima); accent-color: var(--lima); }
 
 /* Tienda: las fotos de producto conservan su fondo claro original */
 .producto .visual { background: #EEEDE9; }
+
+/* ===== Obras (9 dic): fotos reales de obras con casetones Bossa =====
+   Un tablero con una ficha por obra: datos a la izquierda y fotos sin retocar a la derecha, sobre el gris de imagen.
+   Para sumar una obra se agrega otro <article class="obra"> dentro del mismo tablero. */
+.obras { background: var(--fondo); padding: var(--e2) 0; }
+.obra { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.6fr); }
+.obra + .obra { border-top: var(--linea); }
+.obra-ficha { padding: 24px 28px 28px; border-right: var(--linea); }
+.obra-ficha h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 850; font-stretch: 112%; line-height: 1.1; color: var(--tinta); margin-bottom: 12px; }
+.obra-ficha .entrada { max-width: 46ch; }
+.obra-ficha .filas > div { grid-template-columns: 6.5rem 1fr; }
+.obra-fotos { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.obra-fotos li + li { border-left: var(--linea); }
+.obra-fotos li { display: flex; }
+.obra-fotos figure { flex: 1; margin: 0; background: var(--gris); display: flex; flex-direction: column; }
+/* En escritorio la foto llena el alto de la ficha (recorte con object-fit); bajo 1100 px vuelve a 3:4 */
+.obra-fotos img { display: block; width: 100%; flex: 1 1 auto; min-height: 0; height: 100%; object-fit: cover; background: var(--gris); }
+.obra-fotos figcaption { padding: 10px 12px 12px; font-size: .82rem; font-weight: 650; line-height: 1.3; color: var(--texto); border-top: var(--linea); }
+@media (max-width: 1100px) {
+  .obra { grid-template-columns: minmax(0, 1fr); }
+  .obra-ficha { border-right: 0; border-bottom: var(--linea); }
+  .obra-fotos img { flex: none; height: auto; aspect-ratio: 3 / 4; }
+}
+@media (max-width: 900px) { .obras { padding: 14px 0; } }
+@media (max-width: 640px) {
+  .obra-ficha { padding: 20px 16px 24px; }
+  .obra-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .obra-fotos li:nth-child(odd) { border-left: 0; }
+  .obra-fotos li:nth-child(n+3) { border-top: var(--linea); }
+}

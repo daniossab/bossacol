@@ -601,6 +601,8 @@ input, select, textarea { caret-color: var(--lima); accent-color: var(--lima); }
 /* Hero: los renders conservan su fondo claro original; la tira y el pie siguen oscuros */
 .armado { background: #EEEDE9; justify-content: flex-end; }
 .lienzo { background: #EEEDE9; }
+/* Cuando la columna de texto es más alta que la animación (pantallas de 900 a 1300 px), la losa se centra en el espacio libre y la tira de pasos queda abajo */
+.armado .lienzo { margin-block: auto; }
 .pie-armado { background: var(--blanco); justify-content: flex-end; }
 .cota-linea line { stroke: #14170A; }
 .cota-punto { background: #14170A; }

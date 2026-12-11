@@ -1,6 +1,32 @@
 /* ========= CONFIGURACIÓN — editar con los datos reales de Bossa ========= */
 const WHATSAPP = "573104361293"; // número con indicativo, sin "+" ni espacios
 
+/* Conversiones de Google Ads. "id" es el ID de la etiqueta (AW-…) y cada acción lleva su etiqueta de conversión
+   (lo que va después de la barra en send_to: "AW-123456789/AbCdEfGh"). Mientras "id" esté vacío, no se carga nada de Google. */
+const ADS = { id: "", cotizacion: "", whatsapp: "", llamada: "" };
+if (ADS.id) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", ADS.id);
+  const s = document.createElement("script");
+  s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ADS.id);
+  document.head.appendChild(s);
+}
+// Solo se envía el tipo de acción: nunca el nombre, el teléfono ni los datos del cotizador
+function convertir(tipo) {
+  if (!ADS.id || !ADS[tipo] || typeof window.gtag !== "function") return;
+  gtag("event", "conversion", { send_to: ADS.id + "/" + ADS[tipo] });
+}
+// Clics en WhatsApp y en el teléfono, también en los enlaces que se crean después (carrito, cotizador)
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  const h = a.getAttribute("href");
+  if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) convertir("whatsapp");
+  else if (h.startsWith("tel:")) convertir("llamada");
+}, true);
+
 // Productos de la tienda. Sin precios: la cotización se hace por WhatsApp.
 const DENSIDADES = ["Densidad 15 kg/m³", "Densidad 20 kg/m³", "Densidad 30 kg/m³"];
 const PRODUCTOS = [
@@ -247,6 +273,7 @@ formC.addEventListener("submit", async e => {
     const nPlanos = planos.length;
     ok.innerHTML = `<b>Solicitud enviada.</b> Recibimos tu solicitud para ${losasTexto} en ${escapar(d.ciudad)}${nPlanos ? ` con ${nPlanos} ${nPlanos === 1 ? "plano" : "planos"}` : ""}. Te contactaremos en máximo 48 horas hábiles. ¿Prefieres agilizar? <a href="${enlaceWA(`Hola Bossa, soy ${d.nombre}. Acabo de enviar una solicitud de cotización para ${losasTexto} en ${d.ciudad} (${d.metodo.toLowerCase()}).`)}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.`;
     ok.classList.add("visible");
+    convertir("cotizacion");
     formC.reset(); planos = []; pintarPlanos(); estimar();
     requeridos.forEach(c => c.removeAttribute("aria-invalid"));
   } catch (err) {

@@ -482,6 +482,10 @@ form.formulario { padding: 8px 32px 32px; min-width: 0; }
 .articulo-texto figure img { width: 100%; background: var(--gris); }
 .articulo-texto figcaption { margin-top: 6px; }
 .articulo-texto .filas { max-width: 34rem; }
+.articulo-texto h3 { font-size: 1.1rem; font-weight: 800; font-stretch: 108%; line-height: 1.2; color: var(--tinta); margin-top: 26px; }
+.articulo-texto h3 + p { margin-top: 8px; }
+.fotos-par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fotos-par img { aspect-ratio: 3 / 4; object-fit: cover; }
 .articulo-lateral { padding: 24px; display: flex; flex-direction: column; gap: 22px; }
 .articulo-lateral h2 { font-size: 1rem; font-stretch: 100%; }
 .llamado { border: var(--filete); background: var(--lima-claro); padding: 18px; display: flex; flex-direction: column; gap: 12px; }

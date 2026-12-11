@@ -2,50 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.bossacol.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://www.bossacol.com/img/obras/losa-reticular-aligerada-casetones-tempora-sabaneta.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.bossacol.com/img/obras/losa-reticular-columna-casetones-tempora-sabaneta.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.bossacol.com/img/obras/losas-aligeradas-casetones-edificio-tempora-sabaneta.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.bossacol.com/img/obras/edificio-losas-aligeradas-tempora-the-yard-sabaneta.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.bossacol.com/porones-de-icopor/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://www.bossacol.com/img/obras/losa-reticular-aligerada-casetones-tempora-sabaneta.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.bossacol.com/img/obras/losa-reticular-columna-casetones-tempora-sabaneta.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://www.bossacol.com/cotizar/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/tienda/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/tienda/laminas-de-icopor/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/guias/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/guias/losa-aligerada-eps/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/guias/casetones-recuperables-vs-perdidos/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/guias/instalar-porones/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/guias/densidad-icopor/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/guias/precio-casetones/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.bossacol.com/politica-de-datos/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>

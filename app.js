@@ -5,7 +5,7 @@ const WHATSAPP = "573104361293"; // número con indicativo, sin "+" ni espacios
    Cada conversión necesita además el ID de conversión (AW-…) y su etiqueta, que salen de la línea send_to
    del fragmento de evento: "AW-123456789/AbCdEfGh" → id "AW-123456789", etiqueta "AbCdEfGh".
    Sin "etiqueta" ni "id" no se carga nada de Google. */
-const ADS = { etiqueta: "GTM-PRPZLSKX", id: "", cotizacion: "", whatsapp: "", llamada: "" };
+const ADS = { etiqueta: "GTM-PRPZLSKX", id: "AW-18585054540", cotizacion: "ifCYCLywl8odEMzahZ5F", whatsapp: "GfDwCL-wl8odEMzahZ5F", llamada: "hOlGCMKwl8odEMzahZ5F" };
 if (ADS.etiqueta || ADS.id) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };

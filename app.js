@@ -1,16 +1,21 @@
 /* ========= CONFIGURACIÓN — editar con los datos reales de Bossa ========= */
 const WHATSAPP = "573104361293"; // número con indicativo, sin "+" ni espacios
 
-/* Conversiones de Google Ads. "id" es el ID de la etiqueta (AW-…) y cada acción lleva su etiqueta de conversión
-   (lo que va después de la barra en send_to: "AW-123456789/AbCdEfGh"). Mientras "id" esté vacío, no se carga nada de Google. */
-const ADS = { id: "", cotizacion: "", whatsapp: "", llamada: "" };
-if (ADS.id) {
+/* Google Ads. "etiqueta" es la etiqueta de Google de la cuenta (GTM-…), tal como la entrega Google Ads.
+   Cada conversión necesita además el ID de conversión (AW-…) y su etiqueta, que salen de la línea send_to
+   del fragmento de evento: "AW-123456789/AbCdEfGh" → id "AW-123456789", etiqueta "AbCdEfGh".
+   Sin "etiqueta" ni "id" no se carga nada de Google. */
+const ADS = { etiqueta: "GTM-PRPZLSKX", id: "", cotizacion: "", whatsapp: "", llamada: "" };
+if (ADS.etiqueta || ADS.id) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
-  gtag("config", ADS.id);
+  if (!ADS.etiqueta) gtag("config", ADS.id);
   const s = document.createElement("script");
-  s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ADS.id);
+  s.async = true;
+  s.src = ADS.etiqueta
+    ? "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(ADS.etiqueta)
+    : "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ADS.id);
   document.head.appendChild(s);
 }
 // Solo se envía el tipo de acción: nunca el nombre, el teléfono ni los datos del cotizador

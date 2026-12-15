@@ -352,6 +352,12 @@ form.formulario { padding: 8px 32px 32px; min-width: 0; }
 .datos-pie dt { font-weight: 750; font-stretch: 85%; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--lima); padding-top: 3px; }
 .datos-pie dd { color: var(--sobre-fondo); font-variant-numeric: tabular-nums; }
 .pie .legal { border-top: var(--filete-claro); padding-top: 22px; font-size: .88rem; }
+/* Redes en el pie: celda cuadrada como los botones de la barra (44 px, filete claro, hover lima) */
+.redes-pie { display: flex; flex-wrap: wrap; gap: var(--e1); margin-top: 18px; }
+.pie .redes-pie a { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: var(--filete); color: var(--tinta); transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+.pie .redes-pie a:active { transform: scale(.95); }
+@media (hover: hover) and (pointer: fine) { .pie .redes-pie a:hover { background: var(--lima); border-color: var(--lima); color: var(--sobre-lima); text-decoration: none; } }
+@media (prefers-reduced-motion: reduce) { .pie .redes-pie a:active { transform: none; } }
 
 .whatsapp { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40; width: 56px; height: 56px; display: grid; place-items: center; background: #25D366; color: #fff; border: var(--filete); transition: transform 160ms var(--ease-out); }
 .whatsapp:active { transform: scale(.94); }

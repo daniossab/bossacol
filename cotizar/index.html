@@ -84,7 +84,7 @@
           </div>
         </div></aside>
 
-        <form class="formulario" id="formCotizar" novalidate>
+        <form class="formulario" id="formCotizar" novalidate toolname="solicitar_cotizacion_bossa" tooldescription="Pide a Bossa (Medellín, Colombia) la cotización de porones o casetones de icopor (EPS) para aligerar las losas de una obra. Llena los datos del proyecto y de contacto; la persona revisa el formulario, autoriza el tratamiento de sus datos y lo envía. Un asesor responde en menos de 48 horas hábiles.">
           <fieldset>
             <legend>Planos del proyecto <span>(recomendado)</span></legend>
             <label class="zona-planos" id="zonaPlanos" for="cPlanos">
@@ -120,10 +120,10 @@
                 </div>
                 <small class="ayuda-campo" id="ayudaMetodo">Se retiran al desmoldar y se reutilizan en la losa siguiente.</small>
               </div>
-              <div class="campo"><label for="cCiudad">Ciudad de la obra *</label><input id="cCiudad" name="ciudad" required autocomplete="address-level2" aria-describedby="e-cCiudad"><span class="error-campo" id="e-cCiudad"></span></div>
+              <div class="campo"><label for="cCiudad">Ciudad de la obra *</label><input id="cCiudad" name="ciudad" required toolparamdescription="Municipio donde está la obra, por ejemplo Medellín, Envigado o Sabaneta." autocomplete="address-level2" aria-describedby="e-cCiudad"><span class="error-campo" id="e-cCiudad"></span></div>
               <div class="campo">
                 <label for="cSistema">Tipo de losa</label>
-                <select id="cSistema" name="sistema">
+                <select id="cSistema" name="sistema" toolparamdescription="Tipo de losa que se va a aligerar.">
                   <option>Losa aligerada en una dirección</option>
                   <option>Losa reticular (dos direcciones)</option>
                   <option>Losa de entrepiso</option>
@@ -131,8 +131,8 @@
                   <option>Aún no lo sé</option>
                 </select>
               </div>
-              <div class="campo"><label for="cArea">Área de cada losa (m²) *</label><input id="cArea" name="area" type="text" inputmode="decimal" required placeholder="Ej. 100" aria-describedby="e-cArea"><span class="error-campo" id="e-cArea"></span></div>
-              <div class="campo"><label for="cPisos">Número de losas o niveles</label><input id="cPisos" name="pisos" type="number" inputmode="numeric" min="1" value="1"></div>
+              <div class="campo"><label for="cArea">Área de cada losa (m²) *</label><input id="cArea" name="area" type="text" inputmode="decimal" required toolparamdescription="Área de cada losa en metros cuadrados, solo el número, por ejemplo 100." placeholder="Ej. 100" aria-describedby="e-cArea"><span class="error-campo" id="e-cArea"></span></div>
+              <div class="campo"><label for="cPisos">Número de losas o niveles</label><input id="cPisos" name="pisos" type="number" toolparamdescription="Número de losas o niveles de la obra." inputmode="numeric" min="1" value="1"></div>
               <div class="campo ancho" id="campoAlcance" hidden>
                 <span class="etiqueta-campo" id="etAlcance">¿Qué área quieres cotizar?</span>
                 <div class="opciones-chip" role="radiogroup" aria-labelledby="etAlcance" aria-describedby="ayudaAlcance">
@@ -144,7 +144,7 @@
               </div>
               <div class="campo">
                 <label for="cAltura">Altura del porón o bloque</label>
-                <select id="cAltura" name="altura">
+                <select id="cAltura" name="altura" toolparamdescription="Altura del porón en centímetros, según el diseño estructural. Si no se sabe, dejar 20.">
                   <option value="10">10 cm</option><option value="15">15 cm</option>
                   <option value="20" selected>20 cm</option><option value="25">25 cm</option>
                   <option value="30">30 cm</option><option value="35">35 cm</option>
@@ -153,7 +153,7 @@
               </div>
               <div class="campo">
                 <label for="cServicio">Servicio requerido</label>
-                <select id="cServicio" name="servicio">
+                <select id="cServicio" name="servicio" toolparamdescription="Si se necesita solo el material o el material con la instalación de Bossa.">
                   <option>Suministro e instalación</option>
                   <option>Solo suministro</option>
                 </select>
@@ -164,17 +164,17 @@
           <fieldset>
             <legend>Tus datos</legend>
             <div class="campos">
-              <div class="campo"><label for="cNombre">Nombre completo *</label><input id="cNombre" name="nombre" required autocomplete="name" aria-describedby="e-cNombre"><span class="error-campo" id="e-cNombre"></span></div>
+              <div class="campo"><label for="cNombre">Nombre completo *</label><input id="cNombre" name="nombre" required toolparamdescription="Nombre completo de la persona que pide la cotización." autocomplete="name" aria-describedby="e-cNombre"><span class="error-campo" id="e-cNombre"></span></div>
               <div class="campo"><label for="cEmpresa">Empresa o constructora</label><input id="cEmpresa" name="empresa" autocomplete="organization"></div>
-              <div class="campo"><label for="cCorreo">Correo electrónico *</label><input id="cCorreo" name="correo" type="email" required autocomplete="email" aria-describedby="e-cCorreo"><span class="error-campo" id="e-cCorreo"></span></div>
-              <div class="campo"><label for="cTelefono">Teléfono o WhatsApp *</label><input id="cTelefono" name="telefono" type="tel" required autocomplete="tel" aria-describedby="e-cTelefono"><span class="error-campo" id="e-cTelefono"></span></div>
-              <div class="campo ancho"><label for="cMensaje">Detalles adicionales</label><textarea id="cMensaje" name="mensaje" placeholder="Fecha estimada de fundida, especificaciones, etc."></textarea></div>
-              <div class="trampa" aria-hidden="true"><label for="cSitio">Sitio web</label><input id="cSitio" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+              <div class="campo"><label for="cCorreo">Correo electrónico *</label><input id="cCorreo" name="correo" type="email" required toolparamdescription="Correo donde se envía la cotización." autocomplete="email" aria-describedby="e-cCorreo"><span class="error-campo" id="e-cCorreo"></span></div>
+              <div class="campo"><label for="cTelefono">Teléfono o WhatsApp *</label><input id="cTelefono" name="telefono" type="tel" required toolparamdescription="Teléfono o WhatsApp de contacto, con indicativo si no es de Colombia." autocomplete="tel" aria-describedby="e-cTelefono"><span class="error-campo" id="e-cTelefono"></span></div>
+              <div class="campo ancho"><label for="cMensaje">Detalles adicionales</label><textarea id="cMensaje" name="mensaje" toolparamdescription="Detalles opcionales: fecha estimada de fundida, especificaciones o dudas." placeholder="Fecha estimada de fundida, especificaciones, etc."></textarea></div>
+              <div class="trampa" aria-hidden="true"><label for="cSitio">Sitio web</label><input id="cSitio" name="sitio_web" tabindex="-1" autocomplete="off" toolparamdescription="Campo de control contra spam. Debe quedar vacío."></div>
             </div>
           </fieldset>
 
           <div class="consentimiento">
-            <input type="checkbox" id="cDatos" name="autoriza_datos" value="Sí" required aria-describedby="e-cDatos">
+            <input type="checkbox" id="cDatos" name="autoriza_datos" value="Sí" required toolparamdescription="Autorización del tratamiento de datos personales (Ley 1581 de 2012). Solo se marca si la persona lo autoriza." aria-describedby="e-cDatos">
             <label for="cDatos">Autorizo a BOSSA S.A.S. a tratar mis datos personales para responder esta solicitud, según la <a href="/politica-de-datos/" target="_blank" rel="noopener">Política de tratamiento de datos</a> (Ley 1581 de 2012). *</label>
             <span class="error-campo" id="e-cDatos"></span>
           </div>

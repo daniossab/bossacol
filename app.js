@@ -343,7 +343,15 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   $$("li", lista).forEach(li => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); lista.appendChild(c); });
   cinta.classList.add("corriendo");
   // Velocidad fija (~40 px/s) sin importar cuántas constructoras haya
-  cinta.style.setProperty("--duracion-cinta", `${Math.round(lista.scrollWidth / 2 / 40)}s`);
+  // Cada logo tarda lo mismo en cruzar la cinta en cualquier pantalla (~24 s, como en escritorio):
+  // en celular la cinta es angosta, así que avanza menos píxeles por segundo (entre 14 y 40 px/s)
+  const medirCinta = () => {
+    const velocidad = Math.min(40, Math.max(14, cinta.clientWidth / 24));
+    cinta.style.setProperty("--duracion-cinta", `${Math.round(lista.scrollWidth / 2 / velocidad)}s`);
+  };
+  medirCinta();
+  let anchoCinta = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== anchoCinta) { anchoCinta = innerWidth; medirCinta(); } }, { passive: true });
   // Botón para detener y reanudar la cinta (también en pantallas táctiles, donde no hay hover)
   const icono = { pausa: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>`,
                   seguir: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>` };

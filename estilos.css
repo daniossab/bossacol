@@ -1092,3 +1092,28 @@ h2.titular span { font-weight: 450; font-stretch: 100%; letter-spacing: -0.01em;
   .cinta { grid-area: cinta; }
   .pausar-cinta { grid-area: boton; align-self: end; margin: 0 0 2px 12px; }
 }
+/* Pantallas bajas (laptops con zoom de Windows al 125 %, ~730 px de alto): el hero se encoge hasta 480 px
+   para que la cinta de logos siga entrando completa en el primer pantallazo */
+:root { --alto-hero: clamp(480px, calc(100svh - var(--alto-barra) - 98px), 940px); }
+.hero .tablero { min-height: var(--alto-hero); }
+.lienzo { max-width: calc((var(--alto-hero) - 104px) * 1488 / 942); }
+@media (max-height: 820px) and (min-width: 901px) {
+  .hero h1 { font-size: clamp(2rem, 2.5vw, 2.5rem); }
+  .hero h1 .h1-tema { margin-top: .45em; font-size: 1.12rem; }
+  .hero .bajada { padding-top: 14px; font-size: .97rem; }
+  .hero-acciones { padding-top: 20px; }
+  .hero-obras { margin-top: 16px; }
+  .armado { padding-top: 12px; }
+  .tira-armado { padding-bottom: 16px; }
+}
+@media (max-width: 900px) { .hero .tablero { min-height: 0; } .lienzo { max-width: none; } }
+
+/* Celular: el hero muestra lo mismo y en el mismo orden que en escritorio (titular, texto, botones, obras y luego la losa) */
+@media (max-width: 900px) {
+  .hero .tablero { grid-template-areas: "titulo" "bajada" "acciones" "obras" "armado"; }
+  .hero .bajada { padding: 16px var(--pad) 0; font-size: 1rem; }
+  .hero-acciones { padding: 22px var(--pad) 0; gap: 10px; }
+  .hero-acciones .placa, .hero-acciones .boton { flex: 1 1 auto; justify-content: center; padding-inline: 16px; }
+  .hero-obras { margin: 18px var(--pad) 28px; }
+  .lista-clientes li { padding: 8px 18px; }
+}

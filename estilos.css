@@ -1117,3 +1117,54 @@ h2.titular span { font-weight: 450; font-stretch: 100%; letter-spacing: -0.01em;
   .hero-obras { margin: 18px var(--pad) 28px; }
   .lista-clientes li { padding: 8px 18px; }
 }
+
+/* Titular del hero: «Losas más livianas» entra flotando, sin peso (sube desde un desenfoque y queda suspendida un
+   instante antes de asentarse); «estructuras más eficientes» cae palabra por palabra con aceleración, golpea, se
+   comprime un poco y se asienta. Solo transform, opacity y filter: el texto nunca cambia de tamaño ni de línea */
+.hero h1 .w { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: none; }
+  .h1-liviano .w { animation: flotar 1150ms cubic-bezier(.22, 1, .36, 1) both; }
+  .h1-liviano .w:nth-child(2) { animation-delay: 110ms; }
+  .h1-liviano .w:nth-child(3) { animation: flotar-alto 1500ms cubic-bezier(.22, 1, .36, 1) 220ms both; }
+  .h1-pesado .w { transform-origin: 50% 100%; animation: caer 620ms linear 600ms both; }
+  .h1-pesado .w:nth-child(2) { animation-delay: 690ms; }
+  .h1-pesado .w:nth-child(3) { animation-delay: 780ms; }
+  .hero h1 .h1-tema { animation: nitido 700ms var(--ease-out) 950ms both; }
+  .hero .bajada { animation-delay: 1030ms; }
+  .hero-acciones { animation-delay: 1100ms; }
+  .hero-obras { animation-delay: 1160ms; }
+}
+@keyframes flotar {
+  0% { opacity: 0; transform: translateY(.5em); filter: blur(8px); }
+  55% { opacity: 1; filter: blur(0); transform: translateY(-.05em); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes flotar-alto {
+  0% { opacity: 0; transform: translateY(.55em); filter: blur(10px); }
+  45% { opacity: 1; filter: blur(0); transform: translateY(-.14em); }
+  72% { transform: translateY(-.1em); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@keyframes caer {
+  0% { opacity: 0; transform: translateY(-.6em); animation-timing-function: cubic-bezier(.55, 0, 1, .45); }
+  12% { opacity: 1; }
+  52% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(0, .6, .4, 1); }
+  64% { transform: translateY(.05em) scale(1.03, .93); animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+  82% { transform: translateY(-.015em) scale(.995, 1.01); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Celular: todo el hero de escritorio (texto, botones, obras y la losa animada) cabe en el primer pantallazo */
+@media (max-width: 900px) {
+  .hero h1 { padding-top: 22px; font-size: clamp(1.75rem, 7.6vw, 2.3rem); }
+  .hero h1 .h1-tema { margin-top: .45em; font-size: .98rem; }
+  .hero .bajada { padding-top: 10px; font-size: .92rem; line-height: 1.5; }
+  .hero-acciones { flex-wrap: nowrap; padding-top: 16px; gap: 8px; }
+  .hero-acciones .placa, .hero-acciones .boton { flex: 1 1 auto; min-height: 44px; padding: 10px 12px; font-size: .92rem; white-space: nowrap; }
+  .hero-acciones .placa svg { width: 14px; height: 14px; }
+  .hero-obras { margin: 12px var(--pad) 16px; font-size: .86rem; }
+  .armado { padding-top: 0; }
+  .tira-armado { padding-bottom: 12px; }
+}
+@media (max-width: 340px) { .hero-acciones { flex-wrap: wrap; } }

@@ -145,7 +145,7 @@ function abrirCarrito(estado) {
   velo.classList.toggle("abierto", estado);
   carritoEl.setAttribute("aria-hidden", !estado);
   carritoEl.inert = !estado;
-  ["#principal", "#barra", "#pie", "#botonWhatsapp"].forEach(s => { const el = $(s); if (el) el.inert = estado; });
+  ["#principal", "#barra", "#pie", "#botonWhatsapp", "#accionMovil"].forEach(s => { const el = $(s); if (el) el.inert = estado; });
   (estado ? $("#cerrarCarrito") : abrirCarritoBtn).focus();
 }
 abrirCarritoBtn.onclick = () => abrirCarrito(true);
@@ -336,6 +336,139 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   io.observe(lista);
 })();
 
+/* "Por qué aligerar": las barras de peso se miden una vez al entrar en vista (sin JS o con reduced-motion se ven llenas) */
+(function () {
+  const fig = $("#comparativa");
+  if (!fig || !("IntersectionObserver" in window) || sinMovimiento()) return;
+  fig.classList.add("por-medir");
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.remove("por-medir")));
+  }, { threshold: .6 });
+  io.observe(fig);
+})();
+
+/* ========= WHATSAPP FLOTANTE Y BARRA DE ACCIÓN EN CELULAR =========
+   En la portada el botón flotante espera a que el hero salga de la vista (el hero ya tiene su placa).
+   En celulares (≤ 640 px) lo reemplaza una barra fija con "Cotizar mi proyecto" y WhatsApp, que aparece
+   después del primer pantallazo. En /cotizar/ no hay barra: el formulario es la acción. */
+(function () {
+  const wa = $("#botonWhatsapp");
+  if (!wa) return;
+  const hero = $(".hero");
+  const enCotizar = location.pathname.startsWith("/cotizar");
+  let barra = null;
+  if (!enCotizar) {
+    barra = document.createElement("div");
+    barra.className = "accion-movil";
+    barra.id = "accionMovil";
+    barra.innerHTML = `<a class="placa" href="/cotizar/">Cotizar mi proyecto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>`
+      + `<a class="accion-wa" href="${wa.href}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${wa.innerHTML}</a>`;
+    document.body.appendChild(barra);
+    document.documentElement.classList.add("con-accion-movil");
+  }
+  // Fuera de la portada el botón flotante se ve siempre en escritorio; solo la barra del celular espera
+  const mostrar = si => { if (hero) wa.classList.toggle("oculto", !si); if (barra) barra.classList.toggle("visible", si); };
+  const placaHero = hero && $(".hero-acciones", hero);
+  if (placaHero && "IntersectionObserver" in window) {
+    // Aparecen cuando la placa "Cotizar mi proyecto" del hero sale por arriba (la barra fija tapa los primeros 64 px)
+    mostrar(false);
+    new IntersectionObserver(es => mostrar(!es[0].isIntersecting && es[0].boundingClientRect.top < 120), { rootMargin: "-64px 0px 0px 0px" }).observe(placaHero);
+  } else if (barra) {
+    const revisar = () => mostrar(scrollY > innerHeight * .6);
+    addEventListener("scroll", revisar, { passive: true }); revisar();
+  }
+})();
+
+/* ========= VISOR DE FOTOS DE OBRA =========
+   Cada foto de #obras es un enlace a la foto grande (sirve sin JS). Con JS se abre en un <dialog> a pantalla
+   completa: la foto crece desde su miniatura, flechas y teclado para pasar, deslizar en el celular, Esc para cerrar. */
+(function () {
+  const enlaces = $$("#obras .ampliar");
+  if (!enlaces.length || !window.HTMLDialogElement) return;
+  const fotos = enlaces.map(a => {
+    const img = $("img", a), obra = a.closest(".obra");
+    return { a, img, jpg: a.getAttribute("href"), alt: img.alt,
+             // Solo si la miniatura trae su versión AVIF (las obras nuevas pueden llegar solo en JPG)
+             avif: $("source[type=\"image/avif\"]", a) ? a.getAttribute("href").replace(/\.jpg$/, ".avif") : "",
+             pie: $("figcaption", a.closest("figure")).textContent, obra: $("h3", obra).textContent };
+  });
+  const flecha = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
+  const visor = document.createElement("dialog");
+  visor.className = "visor";
+  visor.setAttribute("aria-label", "Fotos de obras");
+  visor.innerHTML = `<div class="visor-cabecera"><span class="visor-contador" aria-live="polite"></span>
+      <button type="button" class="visor-cerrar" aria-label="Cerrar">${flecha("M5 5l14 14M19 5 5 19")}</button></div>
+    <button type="button" class="visor-ant" aria-label="Foto anterior">${flecha("M20 12H5M11 6l-6 6 6 6")}</button>
+    <div class="visor-marco"><picture><source type="image/avif"><img alt="" decoding="async"></picture></div>
+    <button type="button" class="visor-sig" aria-label="Foto siguiente">${flecha("M4 12h15M13 6l6 6-6 6")}</button>
+    <div class="visor-pie"><strong></strong><span></span></div>`;
+  document.body.appendChild(visor);
+  const fuente = $("source", visor), img = $(".visor-marco img", visor), marco = $(".visor-marco", visor);
+  let i = 0, origen = null;
+
+  function pintar(n) {
+    i = (n + fotos.length) % fotos.length;
+    const f = fotos[i];
+    fuente.srcset = f.avif; img.src = f.jpg; img.alt = f.alt;
+    $(".visor-contador", visor).textContent = `${i + 1} / ${fotos.length}`;
+    $(".visor-pie strong", visor).textContent = f.obra;
+    $(".visor-pie span", visor).textContent = f.pie;
+  }
+  async function pasar(d) {
+    if (sinMovimiento() || !img.animate) { pintar(i + d); return; }
+    await img.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-d * 24}px)` }], { duration: 120, easing: "ease-in", fill: "forwards" }).finished;
+    pintar(i + d);
+    try { await img.decode(); } catch (e) {}
+    img.animate([{ opacity: 0, transform: `translateX(${d * 24}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: SALIDA, fill: "none" });
+    img.getAnimations().forEach(a => { if (a.playState === "finished") a.cancel(); });
+  }
+  async function abrir(n) {
+    origen = fotos[n].a;
+    pintar(n);
+    document.documentElement.classList.add("visor-abierto");
+    visor.showModal();
+    if (sinMovimiento() || !img.animate) return;
+    // La foto crece desde su miniatura (FLIP)
+    try { await img.decode(); } catch (e) {}
+    const de = fotos[n].img.getBoundingClientRect(), a = img.getBoundingClientRect();
+    if (!a.width || !de.width) return;
+    const s = Math.max(de.width / a.width, de.height / a.height);
+    img.animate([
+      { transform: `translate(${de.left + de.width / 2 - (a.left + a.width / 2)}px, ${de.top + de.height / 2 - (a.top + a.height / 2)}px) scale(${s})`, opacity: .4 },
+      { transform: "none", opacity: 1 }
+    ], { duration: 380, easing: SALIDA });
+  }
+  function cerrar() { visor.close(); }
+  visor.addEventListener("close", () => {
+    document.documentElement.classList.remove("visor-abierto");
+    if (origen) origen.focus();
+  });
+  enlaces.forEach((a, n) => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault(); abrir(n);
+  }));
+  $(".visor-cerrar", visor).onclick = cerrar;
+  $(".visor-ant", visor).onclick = () => pasar(-1);
+  $(".visor-sig", visor).onclick = () => pasar(1);
+  visor.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); pasar(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); pasar(1); }
+  });
+  // Clic fuera de la foto (en el fondo del marco) cierra
+  marco.addEventListener("click", e => { if (e.target === marco) cerrar(); });
+  // Deslizar en pantallas táctiles
+  let x0 = null, y0 = 0;
+  marco.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") { x0 = e.clientX; y0 = e.clientY; } });
+  marco.addEventListener("pointerup", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) pasar(dx < 0 ? 1 : -1);
+  });
+  marco.addEventListener("pointercancel", () => { x0 = null; });
+})();
+
 /* ========= HERO: LA LOSA SE ARMA EN 5 PASOS =========
    Cinco renders con el mismo encuadre (img/losa-paso-1..5) apilados. Cada paso imita la acción real:
    los porones se posan (capa con máscara), el acero se tiende a lo largo de las vigas, el concreto se
@@ -512,7 +645,11 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   }
 
   botones.forEach(b => b.addEventListener("click", () => irA(+b.dataset.paso)));
-  $("#verDeNuevo").addEventListener("click", reproducir);
+  $("#verDeNuevo").addEventListener("click", () => {
+    const flecha = $("#verDeNuevo svg");
+    if (!menos() && flecha && flecha.animate) flecha.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(-360deg)" }], { duration: 560, easing: SALIDA });
+    reproducir();
+  });
   rm.addEventListener("change", () => { turno++; fijar(menos() ? 5 : actual); });
 
   if (menos()) { fijar(5); return; }

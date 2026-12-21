@@ -90,20 +90,23 @@ section { scroll-margin-top: calc(var(--alto-barra) + 8px); }
 /* ===== Hero: la valla con la losa armándose ===== */
 .hero { background: var(--fondo); padding: var(--e2) 0; }
 .hero .contenedor { max-width: 1408px; padding-left: 24px; padding-right: 24px; }
-.hero .tablero { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "titulo armado" "texto armado" "acciones armado"; }
-.hero h1 .antetitulo { display: block; margin-bottom: .7em; font-size: max(.95rem, .3em); font-weight: 700; font-stretch: 100%; line-height: 1.25; letter-spacing: 0; }
+.hero .tablero { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "titulo armado" "bajada armado" "acciones armado" "texto armado"; }
+/* La segunda parte del H1 (la búsqueda principal) va debajo del titular, como la línea de la valla que dice qué se construye */
+.hero h1 .h1-tema { display: block; margin-top: .8em; font-size: max(1.02rem, .31em); font-weight: 700; font-stretch: 100%; line-height: 1.3; letter-spacing: 0; color: var(--tinta); }
 .hero h1 { grid-area: titulo; padding: 40px 40px 0; font-size: clamp(2.2rem, min(3.7vw, 6.6vh), 3.6rem); font-weight: 850; font-stretch: 108%; line-height: .98; letter-spacing: -0.02em; }
-.hero-texto { grid-area: texto; padding: 20px 40px 0; }
-.hero-texto .bajada { font-size: 1.05rem; color: var(--texto); max-width: 52ch; }
+.hero .bajada { grid-area: bajada; padding: 18px 40px 0; font-size: 1.05rem; color: var(--texto); }
+/* Las filas de la valla van debajo de la placa y se apoyan abajo, a ras de la tira de pasos */
+.hero-texto { grid-area: texto; align-self: end; padding: 30px 40px 34px; }
 .filas { border-top: var(--filete); margin-top: 22px; }
 .filas > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 12px; padding: 10px 0; border-bottom: var(--filete-fino); align-items: baseline; }
 .filas dt { font-weight: 750; font-stretch: 85%; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta); }
 .filas dd { color: var(--tinta); font-variant-numeric: tabular-nums; }
-.hero-acciones { grid-area: acciones; align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 28px 40px 40px; }
+.hero-acciones { grid-area: acciones; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 24px 40px 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 { animation: entrar 560ms var(--ease-out) both; --sube: 16px; }
-  .hero-texto { animation: entrar 480ms var(--ease-out) 110ms both; --sube: 10px; }
-  .hero-acciones { animation: entrar 460ms var(--ease-out) 190ms both; --sube: 8px; }
+  .hero .bajada { animation: entrar 480ms var(--ease-out) 90ms both; --sube: 10px; }
+  .hero-acciones { animation: entrar 460ms var(--ease-out) 160ms both; --sube: 8px; }
+  .hero-texto { animation: entrar 480ms var(--ease-out) 230ms both; --sube: 8px; }
 }
 @keyframes entrar { from { opacity: 0; transform: translateY(var(--sube, 12px)); } }
 
@@ -128,7 +131,9 @@ section { scroll-margin-top: calc(var(--alto-barra) + 8px); }
 .cota-rotulo { position: absolute; right: 3%; top: 4%; padding: 10px 14px 9px; background: var(--blanco); border: var(--filete); }
 .cota-rotulo strong { display: block; font-size: clamp(1.25rem, 2.5vw, 2.3rem); font-weight: 850; font-stretch: 116%; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
 .cota-rotulo span { display: block; margin-top: 4px; font-size: .82rem; font-weight: 650; color: var(--tinta); }
-.pasos-armado { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--blanco); border-top: var(--filete); border-bottom: var(--filete); }
+/* Tira de pasos: cinco pasos y, al final, la celda cuadrada para ver de nuevo el armado */
+.tira-armado { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--blanco); border-top: var(--filete); border-bottom: var(--filete); }
+.pasos-armado { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .pasos-armado li + li { border-left: var(--filete-fino); }
 .pasos-armado button { position: relative; width: 100%; height: 100%; min-height: 56px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: transparent; border: 0; font: 650 .92rem/1.15 "Archivo", system-ui, sans-serif; font-stretch: 90%; text-align: left; color: var(--suave); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
 .pasos-armado button .num { font-weight: 850; font-size: 1.05rem; }
@@ -136,9 +141,9 @@ section { scroll-margin-top: calc(var(--alto-barra) + 8px); }
 .pasos-armado button[aria-current="step"] { background: var(--lima); color: var(--tinta); }
 @media (hover: hover) and (pointer: fine) { .pasos-armado button:not([aria-current]):hover { background: var(--gris); color: var(--tinta); } }
 .avance { position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--tinta); transform: scaleX(0); transform-origin: left; }
-.pie-armado { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 4px 16px; }
-.repetir { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; background: transparent; border: 0; font: 700 .9rem "Archivo", system-ui, sans-serif; color: var(--tinta); cursor: pointer; text-decoration: underline; text-underline-offset: .25em; transition: transform 160ms var(--ease-out); }
-.repetir:active { transform: scale(.97); }
+.repetir { display: grid; place-items: center; width: 60px; min-height: 56px; padding: 0; background: transparent; border: 0; border-left: var(--filete-fino); color: var(--tinta); cursor: pointer; transition: background-color 150ms ease, transform 160ms var(--ease-out); }
+.repetir:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .repetir:hover { background: var(--gris); } }
 
 /* ===== Por qué aligerar con EPS ===== */
 /* Tableros colgados del cerramiento: cada sección es una tabla más de la valla */
@@ -385,11 +390,12 @@ form.formulario { padding: 8px 32px 32px; min-width: 0; }
 
   .hero { padding: 10px 0 14px; }
   .hero .contenedor { padding-left: 8px; padding-right: 8px; }
-  .hero .tablero { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "titulo" "acciones" "armado" "texto"; }
+  .hero .tablero { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "titulo" "acciones" "armado" "bajada" "texto"; }
   .hero h1 { padding: 22px 18px 0; font-size: clamp(1.85rem, 8.4vw, 2.6rem); font-stretch: 106%; }
-  .hero-acciones { align-self: start; padding: 16px 18px 18px; }
+  .hero-acciones { padding: 16px 18px 18px; }
+  .hero .bajada { padding: 20px 18px 0; border-top: var(--linea); }
   .armado { border-left: 0; border-top: var(--filete); }
-  .hero-texto { padding: 20px 18px 24px; border-top: var(--filete); }
+  .hero-texto { align-self: start; padding: 4px 18px 24px; }
   .pasos-armado button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 8px; font-size: .74rem; font-stretch: 80%; min-height: 56px; }
   .pasos-armado button .num { font-size: .95rem; }
   .cota-rotulo { padding: 6px 9px; }
@@ -594,7 +600,7 @@ input, select, textarea { caret-color: var(--lima); accent-color: var(--lima); }
 @media (max-width: 900px) {
   .menu { border-bottom: var(--linea); background: var(--blanco); }
   .armado { border-left: 0; border-top: var(--linea); }
-  .hero-texto { border-top: var(--linea); }
+
   .articulo-texto { border-right: 0; border-bottom: var(--linea); }
 }
 .lista-enlaces a svg { flex-shrink: 0; transition: transform 160ms var(--ease-out); }
@@ -613,7 +619,6 @@ input, select, textarea { caret-color: var(--lima); accent-color: var(--lima); }
 .lienzo { background: #EEEDE9; }
 /* Cuando la columna de texto es más alta que la animación (pantallas de 900 a 1300 px), la losa se centra en el espacio libre y la tira de pasos queda abajo */
 .armado .lienzo { margin-block: auto; }
-.pie-armado { background: var(--blanco); justify-content: flex-end; }
 .cota-linea line { stroke: #14170A; }
 .cota-punto { background: #14170A; }
 .cota-rotulo { background: #161616; border-color: #161616; }
@@ -677,4 +682,178 @@ input, select, textarea { caret-color: var(--lima); accent-color: var(--lima); }
   .obra-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .obra-fotos li:nth-child(odd) { border-left: 0; }
   .obra-fotos li:nth-child(n+3) { border-top: var(--linea); }
+}
+
+/* ===== Ajustes 21 dic 2026: hero, comparativa de peso, visor de obras, preguntas y barra de acción en celular ===== */
+
+/* Hero: filas más compactas para que la placa de cotizar quede en el primer pantallazo, y la fila de obras como enlace */
+.hero .filas { margin-top: 0; }
+.hero .filas > div { grid-template-columns: 7.25rem minmax(0, 1fr); padding: 8px 0; }
+.hero .filas dd a { font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.hero .filas dd a svg { display: inline-block; vertical-align: -2px; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .hero .filas dd a:hover { text-decoration-thickness: 2px; }
+  .hero .filas dd a:hover svg { transform: translateY(2px); }
+}
+.lienzo picture { display: contents; }
+picture source { display: none; } /* con <picture> en display: contents, el <source> no debe ocupar una celda */
+@media (max-width: 900px) {
+  .hero h1 .h1-tema { margin-top: .55em; max-width: 34ch; }
+  .repetir { width: 46px; }
+}
+
+/* Por qué aligerar: comparativa de peso propio. La losa aligerada se dibuja dentro de la silueta punteada de la maciza;
+   el tramo rayado es el rango (50 a 65 % del peso de la maciza, o sea 35–50 % menos) */
+.comparativa { grid-column: 1 / -1; margin: 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); grid-template-rows: auto 1fr; border-top: var(--linea); }
+.comparativa figcaption { grid-column: 1; grid-row: 1; padding: 28px 32px 0; border-right: var(--linea); font-weight: 750; font-stretch: 85%; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; line-height: 1.45; color: var(--tinta); }
+.comparativa .fuentes { grid-column: 1; grid-row: 2; align-self: start; margin: 10px 32px 28px; }
+.comparativa .barras { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 18px; padding: 28px 32px 32px; }
+.comparativa::before { content: ""; grid-column: 1; grid-row: 2; border-right: var(--linea); }
+.barra-peso { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: baseline; }
+.barra-peso .nombre { font-weight: 750; font-stretch: 85%; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta); }
+.barra-peso .valor { font-weight: 850; font-stretch: 112%; font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.aligerada .valor { color: var(--lima); }
+.barra-peso .pista { grid-column: 1 / -1; position: relative; height: 16px; }
+.barra-peso .relleno, .barra-peso .rango { position: absolute; top: 0; bottom: 0; left: 0; transform-origin: left center; }
+.maciza .relleno { right: 0; background: #77776F; }
+.aligerada .pista { outline: 1px dashed rgba(255, 255, 255, .32); outline-offset: -1px; }
+.aligerada .relleno { right: 50%; background: var(--lima); }
+.aligerada .rango { left: 50%; right: 35%; background: repeating-linear-gradient(135deg, rgba(196, 215, 106, .85) 0 3px, transparent 3px 7px); transform-origin: left center; }
+.comparativa .fuentes { justify-self: start; width: fit-content; font-size: .92rem; font-weight: 650; color: var(--tinta); text-decoration: underline; text-underline-offset: .22em; padding: 4px 0; }
+@media (max-width: 1100px) {
+  .comparativa { grid-template-columns: minmax(0, 1fr); }
+  .comparativa figcaption { padding: 24px 32px 0; border-right: 0; }
+  .comparativa::before { display: none; }
+  .comparativa .barras { grid-column: 1; grid-row: 2; padding: 16px 32px 8px; }
+  .comparativa .fuentes { grid-row: 3; margin: 8px 32px 28px; }
+}
+@media (max-width: 640px) {
+  .comparativa figcaption { padding: 20px 16px 0; }
+  .comparativa .barras { padding: 14px 16px 6px; }
+  .comparativa .fuentes { margin: 8px 16px 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .comparativa.por-medir .relleno, .comparativa.por-medir .rango { transform: scaleX(0); }
+  .comparativa.por-medir .rango { opacity: 0; }
+  .comparativa .relleno { transition: transform 900ms var(--ease-out); }
+  .comparativa .aligerada .relleno { transition-delay: 280ms; }
+  .comparativa .rango { transition: transform 520ms var(--ease-out) 980ms, opacity 200ms ease 980ms; }
+}
+
+/* Obras: cada foto abre el visor; en escritorio la foto llena el alto de la ficha */
+.obra-fotos .ampliar { position: relative; display: block; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--gris); cursor: zoom-in; }
+.obra-fotos .ampliar picture { display: contents; }
+.obra-fotos .ampliar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+.obra-fotos .ampliar::after { content: ""; position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; background: var(--fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F3F3EF' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") no-repeat center; opacity: 0; transform: scale(.9); transition: opacity 180ms ease, transform 220ms var(--ease-out); }
+.obra-fotos .ampliar:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; }
+.obra-fotos .ampliar:focus-visible::after { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .obra-fotos .ampliar:hover img { transform: scale(1.045); }
+  .obra-fotos .ampliar:hover::after { opacity: 1; transform: none; }
+}
+@media (max-width: 1100px) { .obra-fotos .ampliar { flex: none; aspect-ratio: 3 / 4; } }
+
+/* Visor de fotos de obra: pantalla completa sobre el campo, la foto entera, pie con la obra y el número */
+.visor { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #080808; color: var(--tinta); overflow: hidden; }
+.visor[open] { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; grid-template-rows: 64px minmax(0, 1fr) auto; }
+.visor::backdrop { background: transparent; }
+.visor-cabecera { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding-left: 24px; border-bottom: var(--linea); }
+.visor-contador { font-weight: 750; font-stretch: 90%; font-size: .9rem; letter-spacing: .05em; font-variant-numeric: tabular-nums; color: var(--sobre-fondo); }
+.visor button { display: grid; place-items: center; width: 64px; height: 64px; padding: 0; background: transparent; border: 0; color: var(--tinta); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+.visor button:active { transform: scale(.94); }
+.visor .visor-cerrar { border-left: var(--linea); }
+.visor .visor-ant, .visor .visor-sig { align-self: center; justify-self: center; width: 52px; height: 52px; border: var(--filete); }
+.visor .visor-ant { grid-column: 1; grid-row: 2; }
+.visor .visor-sig { grid-column: 3; grid-row: 2; }
+@media (hover: hover) and (pointer: fine) {
+  .visor button:hover { background: var(--lima); color: var(--sobre-lima); }
+  .visor .visor-ant:hover, .visor .visor-sig:hover { border-color: var(--lima); }
+}
+.visor :focus-visible { outline: 3px solid var(--lima); outline-offset: 2px; }
+.visor-marco { grid-column: 2; grid-row: 2; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; overflow: hidden; padding: 20px 0; touch-action: pan-y; }
+.visor-marco picture { display: contents; }
+.visor-marco img { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; object-fit: contain; background: var(--gris); user-select: none; -webkit-user-drag: none; }
+.visor-pie { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; padding: 16px 24px max(18px, env(safe-area-inset-bottom)); border-top: var(--linea); }
+.visor-pie strong { font-weight: 850; font-stretch: 110%; font-size: 1.05rem; color: var(--tinta); }
+.visor-pie span { color: var(--texto); }
+html.visor-abierto { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .visor[open] { animation: visor-entra 220ms var(--ease-out); }
+}
+@keyframes visor-entra { from { opacity: 0; } }
+@media (max-width: 640px) {
+  .visor[open] { grid-template-columns: minmax(0, 1fr) 64px 64px; grid-template-rows: 56px minmax(0, 1fr) auto; }
+  .visor-cabecera { padding-left: 16px; }
+  .visor button { width: 56px; height: 56px; }
+  .visor-marco { grid-column: 1 / -1; padding: 0; }
+  .visor .visor-ant, .visor .visor-sig { grid-row: 3; align-self: stretch; width: 64px; height: auto; min-height: 64px; border: 0; border-left: var(--linea); border-top: var(--linea); }
+  .visor .visor-ant { grid-column: 2; }
+  .visor .visor-sig { grid-column: 3; }
+  .visor-pie { grid-column: 1; grid-row: 3; flex-direction: column; gap: 2px; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); }
+}
+
+/* Preguntas frecuentes: filas desplegables dentro del tablero, con la columna de la izquierda para preguntar por WhatsApp */
+.preguntas { background: var(--fondo); padding: 0 0 var(--e2); }
+.preguntas-cuerpo { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+.preguntas-intro { padding: 32px; border-right: var(--linea); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.preguntas-intro p:not(.entrada) { color: var(--texto); max-width: 40ch; }
+.preguntas-intro .boton { margin-top: 6px; }
+.lista-preguntas { margin: 28px 32px 32px; border-top: var(--filete); align-self: start; }
+.lista-preguntas details { border-bottom: var(--filete-fino); }
+.lista-preguntas summary { display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 16px; align-items: center; min-height: 60px; padding: 14px 0; list-style: none; cursor: pointer; }
+.lista-preguntas summary::-webkit-details-marker { display: none; }
+.lista-preguntas summary h3 { font-size: 1.08rem; font-weight: 750; font-stretch: 104%; line-height: 1.3; letter-spacing: 0; }
+.lista-preguntas summary:focus-visible { outline-offset: 4px; }
+.signo { position: relative; width: 28px; height: 28px; border: 1.5px solid var(--borde-campo); transition: border-color 150ms ease, background-color 150ms ease; }
+.signo::before, .signo::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--tinta); transition: transform 260ms var(--ease-out); }
+.signo::after { transform: rotate(90deg); }
+details[open] > summary .signo { border-color: var(--lima); background: var(--lima); }
+details[open] > summary .signo::before, details[open] > summary .signo::after { background: var(--sobre-lima); }
+details[open] > summary .signo::after { transform: rotate(0deg); }
+@media (hover: hover) and (pointer: fine) {
+  .lista-preguntas summary:hover h3 { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .lista-preguntas summary:hover .signo { border-color: var(--tinta); }
+}
+.respuesta { padding: 0 44px 20px 0; }
+.respuesta p { max-width: 66ch; color: var(--texto); }
+.respuesta a { color: var(--tinta); text-decoration: underline; text-underline-offset: .2em; }
+/* Apertura animada donde el navegador lo permite (Chrome/Edge 131+); en los demás se abre al instante */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  .lista-preguntas { interpolate-size: allow-keywords; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lista-preguntas details::details-content { block-size: 0; overflow-y: clip; opacity: 0; transition: block-size 300ms var(--ease-out), opacity 220ms ease, content-visibility 300ms allow-discrete; }
+    .lista-preguntas details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+@media (max-width: 1100px) {
+  .preguntas-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .preguntas-intro { border-right: 0; border-bottom: var(--linea); }
+}
+@media (max-width: 900px) { .preguntas { padding: 0 0 14px; } }
+@media (max-width: 640px) {
+  .preguntas-intro { padding: 20px 16px; }
+  .lista-preguntas { margin: 8px 16px 16px; }
+  .respuesta { padding-right: 0; }
+}
+
+/* WhatsApp flotante: se esconde mientras el hero está a la vista (el hero ya tiene su placa de cotizar) */
+.whatsapp { transition: transform 160ms var(--ease-out), opacity 200ms ease, visibility 0s; }
+.whatsapp.oculto { opacity: 0; visibility: hidden; transform: translateY(14px); pointer-events: none; transition: transform 200ms var(--ease-out), opacity 160ms ease, visibility 0s linear 200ms; }
+
+/* Barra de acción en celulares: cotizar y WhatsApp siempre a mano después del primer pantallazo (la crea app.js) */
+.accion-movil { display: none; }
+@media (max-width: 640px) {
+  .accion-movil { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 8px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); background: var(--fondo); border-top: var(--linea); transform: translateY(100%); visibility: hidden; transition: transform 200ms var(--ease-out), visibility 0s linear 200ms; }
+  .accion-movil.visible { transform: none; visibility: visible; transition: transform 300ms var(--ease-drawer), visibility 0s; }
+  .accion-movil .placa { min-height: 52px; padding: 10px 16px; }
+  .accion-movil .accion-wa { display: grid; place-items: center; min-height: 52px; background: #25D366; color: #FFFFFF; border: 2px solid #25D366; transition: transform 160ms var(--ease-out); }
+  .accion-movil .accion-wa:active { transform: scale(.94); }
+  .con-accion-movil .whatsapp { display: none; }
+  .con-accion-movil .pie { padding-bottom: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .accion-movil, .accion-movil.visible, .whatsapp, .whatsapp.oculto { transition: opacity 150ms ease, visibility 0s !important; transform: none !important; }
+  .accion-movil:not(.visible) { opacity: 0; }
+  .obra-fotos .ampliar img { transition: none; }
+  .accion-movil .accion-wa:active, .visor button:active { transform: none; }
 }

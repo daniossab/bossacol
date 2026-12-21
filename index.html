@@ -63,23 +63,14 @@
 <section class="hero" id="inicio">
   <div class="contenedor">
     <div class="tablero">
-      <h1>Losas más livianas, estructuras más eficientes. <span class="h1-tema">Aligeramiento de losas en Medellín con porones de icopor</span></h1>
+      <h1>Losas más livianas, estructuras más eficientes. <span class="h1-tema">Aligeramiento de losas en Medellín con porones de icopor.</span></h1>
       <p class="bajada">En Bossa fabricamos e instalamos porones y casetones de icopor (EPS) a la medida para losas en todo el Valle de Aburrá: menos peso, menos concreto y obras más rápidas.</p>
       <div class="hero-acciones">
         <a href="/cotizar/" class="placa">Cotizar mi proyecto
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a href="/tienda/" class="enlace">Comprar láminas y bloques</a>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a href="/tienda/" class="boton">Comprar láminas y bloques</a>
       </div>
-      <div class="hero-texto">
-        <dl class="filas">
-          <div><dt>Despiece</dt><dd>Desde tus planos estructurales</dd></div>
-          <div><dt>Fabricación</dt><dd>Planta propia en La Estrella</dd></div>
-          <div><dt>Transporte</dt><dd>Entrega y recogida en obra</dd></div>
-          <div><dt>Instalación</dt><dd>Equipo propio en obra</dd></div>
-          <div><dt>Desmolde</dt><dd>Porones recuperables</dd></div>
-          <div><dt>Obras</dt><dd><a href="#obras">C5i, Parque del Tiempo, Tempora&nbsp;<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></dd></div>
-        </dl>
-      </div>
+      <a class="hero-obras enlace-flecha" href="#obras">Ver obras: C5i, Parque del Tiempo, Tempora <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
 
       <figure class="armado" id="armado">
         <div class="lienzo" role="img" aria-label="Corte de una losa aligerada que se arma en cinco pasos: formaleta de madera, porones de icopor envueltos en plástico, acero de vigas y malla electrosoldada, concreto, y la losa nervada que queda después del desmolde, hasta 35 a 50 % más liviana.">
@@ -111,14 +102,39 @@
   </div>
 </section>
 
+<!-- ================= CLIENTES: cinta de constructoras bajo el hero (app.js la duplica para el desplazamiento continuo) ================= -->
+<section class="clientes" id="clientes" aria-labelledby="tituloClientes">
+  <div class="contenedor">
+    <h2 id="tituloClientes">Constructoras que han trabajado con Bossa</h2>
+    <div class="cinta">
+      <ul class="lista-clientes">
+        <li>CNV Construcciones S.A.</li>
+        <li>Acierto Inmobiliario</li>
+        <li>Bienes &amp; Bienes Constructores</li>
+        <li>DGB Constructora</li>
+        <li>Alemol · Alejandro Molina</li>
+        <li>Arconsa</li>
+        <li>Vértice Ingeniería</li>
+        <li>Inmobiliaria Proactiva</li>
+        <li>Conintel Construcciones Inteligentes</li>
+        <li>Sohinco</li>
+        <li>E&amp;D S.A.</li>
+        <li>Ménsula Ingenieros S.A.</li>
+        <li>Constructora Monserrate</li>
+        <li>Arquitectura &amp; Concreto</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ================= POR QUÉ ALIGERAR ================= -->
 <section class="beneficios" id="beneficios">
   <div class="contenedor">
+    <h2 class="titular">Por qué aligerar con porones de icopor. <span>Menos carga muerta, menos concreto y montaje rápido, sin sacrificar desempeño.</span></h2>
     <div class="tablero">
-      <h2 class="franja">Por qué aligerar con porones de icopor</h2>
       <div class="beneficios-cuerpo">
         <div class="beneficios-intro">
-          <p class="entrada">Los <a href="/porones-de-icopor/">casetones o porones de poliestireno expandido (EPS)</a> reemplazan el concreto que no aporta resistencia en la losa: menos peso sin sacrificar desempeño.</p>
+          <p class="entrada">Los <a href="/porones-de-icopor/">casetones o porones de poliestireno expandido (EPS)</a> reemplazan el concreto que no aporta resistencia en la losa.</p>
           <dl class="filas filas-cifras">
             <div><dt>Peso propio de la losa</dt><dd>35–50 % <span>menos</span></dd></div>
           </dl>
@@ -150,14 +166,14 @@
 </section>
 
 
-<!-- ================= DEL PLANO A LA LOSA: foto del vaciado a pantalla completa ================= -->
-<section class="sistema sistema-foto" id="sistema">
-  <img class="sistema-fondo" src="/img/proceso-vaciado.jpg" srcset="/img/proceso-vaciado-600.jpg 600w, /img/proceso-vaciado.jpg 1024w" sizes="100vw" width="1024" height="1536" alt="" loading="lazy" decoding="async">
-  <div class="contenedor sistema-cuerpo">
-    <div class="sistema-cabecera">
-      <h2>Del plano a la losa</h2>
-      <p class="entrada">Bossa cubre el proceso completo con recursos propios: del despiece en tus planos a la recogida del material.</p>
-    </div>
+<!-- ================= DEL PLANO A LA LOSA: pasos a la izquierda, foto del vaciado fija a la derecha ================= -->
+<section class="sistema" id="sistema">
+  <div class="contenedor">
+    <h2 class="titular">Del plano a la losa. <span>Bossa cubre el proceso completo con recursos propios, del despiece en tus planos a la recogida del material.</span></h2>
+    <div class="sistema-cuerpo">
+    <figure class="sistema-foto">
+      <img src="/img/proceso-vaciado.jpg" srcset="/img/proceso-vaciado-600.jpg 600w, /img/proceso-vaciado.jpg 1024w" sizes="(min-width: 901px) 40vw, 100vw" width="1024" height="1536" alt="Ilustración del vaciado de una losa aligerada: el concreto avanza sobre la malla electrosoldada y los porones envueltos en plástico negro, entre las vigas armadas" loading="lazy" decoding="async">
+    </figure>
     <ol class="pasos-sistema">
       <li class="paso-sistema">
         <span class="num">1</span>
@@ -185,6 +201,7 @@
         <p>Las llaves de desencofrado, piezas con todos los cortes, permiten retirar los porones. Queda la losa nervada, los porones pasan a la losa siguiente y, al terminar, recogemos el material en la obra. Si el diseño lo pide, el icopor también puede quedar dentro de la losa.</p>
       </li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -192,8 +209,8 @@
 <!-- ================= OBRAS: fotos reales de obras con casetones Bossa (una ficha por obra) ================= -->
 <section class="obras" id="obras">
   <div class="contenedor">
+    <h2 class="titular">Obras con casetones Bossa. <span>Del montaje al desmolde, en Medellín y Sabaneta.</span></h2>
     <div class="tablero">
-      <h2 class="franja">Obras con casetones Bossa</h2>
       <article class="obra" aria-labelledby="obraComplejoDeSeguridadC5i">
         <div class="obra-ficha">
           <h3 id="obraComplejoDeSeguridadC5i">Complejo de Seguridad C5i</h3>
@@ -252,40 +269,13 @@
   </div>
 </section>
 
-<!-- ================= CLIENTES ================= -->
-<section class="clientes" id="clientes">
-  <div class="contenedor">
-    <div class="tablero">
-      <h2 class="franja">Constructoras que han trabajado con Bossa</h2>
-      <p class="entrada clientes-entrada">Aligeramos losas para constructoras, inmobiliarias e ingenieros del Valle de Aburrá. Algunos de nuestros clientes:</p>
-      <ul class="lista-clientes">
-        <li>CNV Construcciones S.A.</li>
-        <li>Acierto Inmobiliario</li>
-        <li>Bienes &amp; Bienes Constructores</li>
-        <li>DGB Constructora</li>
-        <li>Alemol · Alejandro Molina</li>
-        <li>Arconsa</li>
-        <li>Vértice Ingeniería</li>
-        <li>Inmobiliaria Proactiva</li>
-        <li>Conintel Construcciones Inteligentes</li>
-        <li>Sohinco</li>
-        <li>E&amp;D S.A.</li>
-        <li>Ménsula Ingenieros S.A.</li>
-        <li>Constructora Monserrate</li>
-        <li>Arquitectura &amp; Concreto</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PREGUNTAS FRECUENTES (el mismo texto va en el JSON-LD FAQPage del <head>) ================= -->
 <section class="preguntas" id="preguntas" aria-labelledby="tituloPreguntas">
   <div class="contenedor">
+    <h2 class="titular" id="tituloPreguntas">Preguntas frecuentes sobre aligeramiento de losas. <span>Lo que más nos preguntan ingenieros y constructoras antes de cotizar una losa aligerada.</span></h2>
     <div class="tablero">
-      <h2 class="franja" id="tituloPreguntas">Preguntas frecuentes sobre aligeramiento de losas</h2>
       <div class="preguntas-cuerpo">
         <div class="preguntas-intro">
-          <p class="entrada">Lo que más nos preguntan ingenieros y constructoras antes de cotizar una losa aligerada.</p>
           <p>¿Tu proyecto tiene una duda que no está aquí? Escríbenos con los planos a la mano.</p>
           <a class="boton" href="https://wa.me/573104361293?text=Hola%20Bossa%2C%20tengo%20una%20pregunta%20sobre%20el%20aligeramiento%20de%20mi%20losa." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
         </div>
@@ -373,10 +363,7 @@
 <!-- ================= TRABAJA CON NOSOTROS ================= -->
 <section class="equipo" id="equipo">
   <div class="contenedor">
-    <div>
-      <h2>¿Quieres trabajar en Bossa?</h2>
-      <p>Buscamos personas para fabricación, instalación en obra, conducción y ventas. Envíanos tu hoja de vida por WhatsApp.</p>
-    </div>
+    <h2 class="titular">¿Quieres trabajar en Bossa? <span>Buscamos personas para fabricación, instalación en obra, conducción y ventas. Envíanos tu hoja de vida por WhatsApp.</span></h2>
     <a class="boton" id="botonEquipo" href="https://wa.me/573104361293?text=Hola%20Bossa%2C%20me%20gustar%C3%ADa%20trabajar%20con%20ustedes.%20Les%20env%C3%ADo%20mi%20hoja%20de%20vida." target="_blank" rel="noopener">Únete a nuestro equipo</a>
   </div>
 </section>

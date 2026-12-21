@@ -868,3 +868,227 @@ details[open] > summary .signo::after { transform: rotate(0deg); }
 .fotos-par .ampliar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 /* Municipios con página propia en la fila Zona del pie: subrayados para que se lean como enlaces dentro de la lista */
 .zona-pie a { display: inline; padding: 0; color: var(--tinta); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: .2em; }
+
+/* ===== Rediseño 21 dic 2026 (referencia: increase.com) =====
+   La página va enmarcada por dos rieles finos en los bordes de la columna de 1280 px; cada sección es una
+   banda separada por un filete de borde a borde. Los títulos llevan la frase en negrita y la continuación en
+   gris, en la misma línea de lectura. Botones compactos con esquinas de 8 px, paneles con esquinas de 14 px.
+   Los cambios de estado duran 150 ms con una sola curva; el hero tiene el único momento de movimiento largo. */
+:root {
+  --ancho: 1280px;
+  --margen: 24px;          /* del borde de la pantalla al riel */
+  --pad: 32px;             /* del riel al contenido */
+  --raya: 1px solid #1E1E1E;
+  --radio: 8px;
+  --radio-panel: 14px;
+  --ease-ui: cubic-bezier(.4, 0, .2, 1);
+  --gris-titular: #8F8F88;
+}
+@media (max-width: 900px) { :root { --margen: 16px; --pad: 20px; } }
+@media (max-width: 640px) { :root { --margen: 0px; --pad: 16px; } }
+
+/* Rieles: una sola capa fija detrás del contenido; las fotos y la columna clara del hero los tapan */
+body::before { content: ""; position: fixed; z-index: -1; top: 0; bottom: 0; left: 50%; width: min(var(--ancho), 100% - 2 * var(--margen)); transform: translateX(-50%); border-inline: var(--raya); pointer-events: none; }
+@media (max-width: 640px) { body::before { display: none; } }
+.contenedor { width: min(var(--ancho), 100% - 2 * var(--margen)); max-width: none; padding-left: var(--pad); padding-right: var(--pad); }
+
+/* Bandas: sin fondo propio (dejan ver los rieles), separadas por un filete de borde a borde */
+.beneficios, .sistema, .obras, .preguntas, .accesos, .equipo, .clientes, .pagina, .tienda, .guias, .cotizar { background: transparent; }
+.beneficios, .sistema, .obras, .preguntas, .accesos, .equipo { padding: clamp(64px, 8vw, 112px) 0; border-top: var(--raya); }
+.accesos { padding-top: clamp(48px, 5vw, 72px); }
+.pie { background: transparent; border-top: var(--raya); }
+
+/* Títulos de sección: frase en negrita + continuación en gris */
+h2.titular { max-width: 19em; margin-bottom: clamp(32px, 4vw, 56px); font-size: clamp(1.7rem, 2.8vw, 2.45rem); font-weight: 800; font-stretch: 108%; line-height: 1.12; letter-spacing: -0.015em; color: var(--tinta); text-wrap: pretty; }
+h2.titular span { font-weight: 450; font-stretch: 100%; letter-spacing: -0.01em; color: var(--gris-titular); }
+
+/* Paneles: los tableros pasan a ser paneles redondeados; overflow: clip respeta los elementos sticky de adentro */
+.tablero { border: var(--linea); border-radius: var(--radio-panel); overflow: clip; }
+.franja { border-bottom: var(--linea); }
+
+/* ===== Botones: compactos, esquinas de 8 px, transición corta ===== */
+.placa, .boton { min-height: 46px; padding: 11px 18px; gap: 8px; border-width: 1px; border-style: solid; border-radius: var(--radio); font-weight: 650; font-size: 1rem; font-stretch: 100%; line-height: 1.2; transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui), transform 120ms var(--ease-ui); }
+.boton { background: #161616; border-color: #34342F; color: var(--tinta); }
+.placa svg, .boton svg { transition: transform 150ms var(--ease-ui); }
+.placa:active, .boton:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover { background: #1E1E1C; border-color: #55554E; color: var(--tinta); }
+  .placa:hover svg, .boton:hover svg { transform: translateX(2px); }
+}
+.enlace-flecha { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; font-weight: 600; color: var(--lima); text-decoration: none; }
+.enlace-flecha svg { flex-shrink: 0; transition: transform 150ms var(--ease-ui); }
+@media (hover: hover) and (pointer: fine) { .enlace-flecha:hover { text-decoration: underline; text-underline-offset: .25em; } .enlace-flecha:hover svg { transform: translateY(2px); } }
+
+/* Controles pequeños y campos con las mismas esquinas */
+.campo input, .campo select, .campo textarea, .fila-medidas input, .chip span, .cantidad, .filtros, .mensaje, .lista-planos li, .whatsapp, .redes-pie a, .pie .redes-pie a, .accion-movil .accion-wa, .visor .visor-ant, .visor .visor-sig, .obra-fotos .ampliar::after, .fotos-par .ampliar::after { border-radius: var(--radio); }
+.filtros { overflow: clip; }
+.zona-planos, .estimador, .llamado { border-radius: 12px; }
+.estimador { overflow: clip; }
+.insignia, .signo { border-radius: 6px; }
+.whatsapp { border: 0; border-radius: 14px; }
+
+/* ===== Barra: logo y enlaces a la izquierda, acción a la derecha ===== */
+.barra .contenedor { width: min(var(--ancho), 100% - 2 * var(--margen)); max-width: none; }
+.menu a { font-weight: 550; font-stretch: 100%; font-size: .95rem; letter-spacing: 0; text-transform: none; color: #50553F; transition: color 150ms var(--ease-ui); }
+.menu a::after { display: none; }
+.menu a[aria-current="page"] { color: #14170A; font-weight: 700; }
+@media (hover: hover) and (pointer: fine) { .menu a:hover { color: #14170A; } }
+@media (min-width: 901px) {
+  .navegacion { margin-left: 16px; }
+  .acciones-barra { margin-left: auto; }
+}
+.placa-barra { min-height: 36px; padding: 6px 14px; border-radius: var(--radio); font-size: .92rem; }
+.boton-carrito, .hamburguesa { width: 36px; height: 36px; border: 1px solid #D9D9D2; border-radius: var(--radio); }
+.contador { top: -7px; right: -7px; border-radius: 11px; }
+
+/* ===== Hero: la losa ocupa casi dos tercios y se sale por el borde derecho ===== */
+.hero { padding: 0; background: var(--fondo); }
+.hero .contenedor { width: 100%; max-width: none; padding: 0; }
+.hero .tablero { border: 0; border-radius: 0; background: transparent; overflow: visible; min-height: clamp(600px, calc(100svh - var(--alto-barra) - 76px), 940px);
+  grid-template-columns: minmax(var(--margen), 1fr) minmax(0, calc(var(--ancho) * .36)) minmax(0, calc(var(--ancho) * .64)) minmax(var(--margen), 1fr);
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  grid-template-areas: ". . armado armado" ". titulo armado armado" ". bajada armado armado" ". acciones armado armado" ". obras armado armado" ". . armado armado"; }
+.hero h1 { padding: 0 40px 0 var(--pad); font-size: clamp(2.3rem, 3.3vw, 3.15rem); font-weight: 850; font-stretch: 108%; line-height: 1.02; letter-spacing: -0.02em; }
+.hero h1 .h1-tema { display: block; margin-top: .6em; max-width: 26ch; font-size: clamp(1.1rem, 1.4vw, 1.35rem); font-weight: 500; font-stretch: 100%; line-height: 1.3; letter-spacing: -0.005em; color: var(--gris-titular); }
+.hero .bajada { padding: 18px 40px 0 var(--pad); max-width: calc(44ch + 40px + var(--pad)); font-size: 1rem; color: var(--texto); }
+.hero-acciones { padding: 28px 40px 0 var(--pad); gap: 10px; }
+.hero-obras { grid-area: obras; justify-self: start; margin: 22px 40px 0 var(--pad); font-size: .95rem; }
+.armado { border-left: 0; padding-top: 24px; }
+.lienzo { width: 100%; max-width: calc((clamp(600px, calc(100svh - var(--alto-barra) - 76px), 940px) - 110px) * 1488 / 942); margin-inline: auto; }
+.cota-rotulo { border-radius: var(--radio); }
+
+/* Tira de pasos sobre el fondo claro: cinco pestañas con una línea de avance arriba, como un indicador de historias */
+.tira-armado { align-items: end; gap: 20px; padding: 8px 32px 26px; background: transparent; border: 0; }
+.pasos-armado { gap: 14px; }
+.pasos-armado li + li { border-left: 0; }
+.pasos-armado button { min-height: 50px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; padding: 14px 0 4px; background: transparent; font-size: .9rem; font-weight: 650; font-stretch: 100%; color: #5C5C55; }
+.pasos-armado button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: rgba(20, 23, 10, .14); }
+.pasos-armado button .num { font-size: .78rem; font-weight: 700; color: inherit; }
+.pasos-armado button.hecho, .pasos-armado button[aria-current="step"], .pasos-armado button[aria-current="step"] .num { background: transparent; color: #14170A; }
+.avance { top: 0; bottom: auto; height: 2px; border-radius: 2px; background: #14170A; }
+.pasos-armado button:focus-visible, .repetir:focus-visible { outline: 2px solid #14170A; outline-offset: 3px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .pasos-armado button:not([aria-current]):hover { background: transparent; color: #14170A; } }
+.repetir { width: 40px; min-height: 40px; height: 40px; border: 1px solid rgba(20, 23, 10, .2); border-radius: var(--radio); color: #14170A; }
+@media (hover: hover) and (pointer: fine) { .repetir:hover { background: #14170A; border-color: #14170A; color: #EEEDE9; } }
+
+/* Entrada del hero: el texto aparece nítido desde un leve desenfoque y la columna clara se abre desde el borde */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: nitido 820ms var(--ease-out) both; }
+  .hero .bajada { animation: nitido 700ms var(--ease-out) 120ms both; }
+  .hero-acciones { animation: nitido 700ms var(--ease-out) 190ms both; }
+  .hero-obras { animation: nitido 700ms var(--ease-out) 250ms both; }
+  .armado { animation: telon 1000ms var(--ease-out) 40ms both; }
+}
+@keyframes nitido { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } }
+@keyframes telon { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+
+/* ===== Cinta de constructoras bajo el hero ===== */
+.clientes { padding: 0; border-top: var(--raya); }
+.clientes .contenedor { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); align-items: stretch; min-height: 76px; }
+.clientes h2 { display: flex; align-items: center; padding-right: 24px; border-right: var(--raya); font-size: .82rem; font-weight: 600; font-stretch: 100%; line-height: 1.35; letter-spacing: 0; color: var(--suave); }
+.cinta { display: flex; align-items: center; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.lista-clientes { display: flex; flex-wrap: wrap; margin: 0; padding: 12px 0; list-style: none; }
+.lista-clientes li { display: flex; align-items: center; gap: 28px; padding: 6px 0 6px 28px; border: 0; white-space: nowrap; font-size: 1.02rem; font-weight: 750; font-stretch: 112%; color: #A5A59E; }
+.lista-clientes li::after { content: ""; width: 4px; height: 4px; background: #3A3A36; }
+.cinta.corriendo .lista-clientes { flex-wrap: nowrap; width: max-content; animation: cinta var(--duracion-cinta, 60s) linear infinite; }
+@media (hover: hover) and (pointer: fine) { .cinta.corriendo:hover .lista-clientes { animation-play-state: paused; } }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* ===== Por qué aligerar ===== */
+.beneficios-intro .entrada { font-size: 1.05rem; }
+
+/* ===== Del plano a la losa: pasos a la izquierda, foto fija a la derecha ===== */
+.sistema .sistema-cuerpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.sistema-imagen { order: 2; position: sticky; top: calc(var(--alto-barra) + 32px); margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radio-panel); background: var(--gris); }
+.sistema-imagen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.sistema .pasos-sistema { border-top: var(--linea); }
+.sistema .paso-sistema { grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 18px; padding: 24px 0; border-bottom: var(--linea); }
+.sistema .paso-sistema .num { font-size: 1.05rem; font-weight: 750; font-stretch: 100%; line-height: 1.6; color: var(--lima); }
+.sistema .paso-sistema h3 { font-size: 1.2rem; font-weight: 750; font-stretch: 104%; line-height: 1.3; }
+.sistema .paso-sistema p { color: var(--texto); }
+
+/* ===== Obras, preguntas, accesos y equipo dentro del nuevo marco ===== */
+.obras, .preguntas { padding-bottom: clamp(64px, 8vw, 112px); }
+.equipo .contenedor { align-items: flex-end; }
+.equipo h2.titular { margin-bottom: 0; max-width: 24em; font-size: clamp(1.5rem, 2.3vw, 2rem); }
+.marca-foto { border-top: 0; }
+.marca-panel { border-radius: var(--radio-panel); }
+.accesos .contenedor { gap: 16px; }
+
+/* ===== Pantallas medianas y celulares ===== */
+@media (max-width: 1100px) {
+  .hero .tablero { grid-template-columns: minmax(var(--margen), 1fr) minmax(0, calc(var(--ancho) * .42)) minmax(0, calc(var(--ancho) * .58)) minmax(var(--margen), 1fr); }
+  .hero h1, .hero .bajada, .hero-acciones { padding-right: 28px; }
+}
+@media (max-width: 900px) {
+  .hero .tablero { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "titulo" "acciones" "armado" "bajada" "obras"; }
+  .hero h1 { padding: 32px var(--pad) 0; font-size: clamp(2rem, 8.2vw, 2.6rem); }
+  .hero h1 .h1-tema { font-size: 1.08rem; margin-top: .7em; }
+  .hero-acciones { padding: 22px var(--pad) 28px; }
+  .hero .bajada { padding: 24px var(--pad) 0; border-top: 0; max-width: none; }
+  .hero-obras { margin: 14px var(--pad) 32px; }
+  .armado { border-top: 0; padding-top: 12px; }
+  .lienzo { max-width: none; }
+  .tira-armado { gap: 12px; padding: 6px var(--pad) 18px; }
+  .pasos-armado { gap: 8px; }
+  .pasos-armado button { padding: 12px 0 2px; font-size: .74rem; font-stretch: 85%; min-height: 46px; }
+  .repetir { width: 36px; height: 36px; min-height: 36px; }
+  .clientes .contenedor { grid-template-columns: minmax(0, 1fr); }
+  .clientes h2 { padding: 18px 0 2px; border-right: 0; }
+  .lista-clientes li:first-child { padding-left: 0; }
+  .sistema .sistema-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .sistema-imagen { order: 0; position: static; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 640px) {
+  .tablero { border-radius: 12px; }
+  h2.titular { font-size: clamp(1.5rem, 6.6vw, 1.9rem); }
+  .placa, .boton { min-height: 48px; }
+  .sistema .paso-sistema { grid-template-columns: 2.2rem minmax(0, 1fr); gap: 4px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .placa:active, .boton:active { transform: none; }
+}
+
+/* Ajustes tras la primera revisión del rediseño: titular del hero más compacto, filetes finos en vez de los
+   filetes claros de 2 px, menos aire entre bandas y títulos de panel más sobrios */
+.hero h1 { font-size: clamp(2.1rem, 2.85vw, 2.75rem); line-height: 1.04; }
+.beneficios, .sistema, .obras, .preguntas, .accesos, .equipo { padding: clamp(56px, 6.5vw, 96px) 0; }
+.accesos { padding-top: clamp(40px, 4.5vw, 64px); }
+.filas, .lista-preguntas, .lista-enlaces, .lista-guias, .pasos-sistema { border-top: var(--linea); }
+.franja { padding: 22px 24px 18px; font-size: clamp(1.2rem, 1.7vw, 1.45rem); font-weight: 800; font-stretch: 106%; line-height: 1.15; }
+.pagina h1.franja { font-size: clamp(1.6rem, 3vw, 2.4rem); font-stretch: 108%; }
+@media (max-width: 900px) { .hero h1 { font-size: clamp(2rem, 8.2vw, 2.6rem); } }
+
+/* Cinta de constructoras con sus logos (img/constructoras/*.webp, gris claro sobre transparente, tamaño óptico por logo) */
+.clientes .contenedor { min-height: 96px; }
+.lista-clientes { align-items: center; padding: 14px 0; }
+.lista-clientes li { padding: 8px 30px; gap: 0; }
+.lista-clientes li::after { display: none; }
+.lista-clientes img { display: block; max-width: none; opacity: .82; }
+@media (max-width: 900px) {
+  .clientes .contenedor { min-height: 0; }
+  .lista-clientes { padding: 10px 0 16px; }
+  .lista-clientes li { padding: 8px 22px; }
+}
+/* El hero deja ver completa la cinta de logos (96 px) en el primer pantallazo */
+.hero .tablero { min-height: clamp(600px, calc(100svh - var(--alto-barra) - 96px), 940px); }
+.lienzo { max-width: calc((clamp(600px, calc(100svh - var(--alto-barra) - 96px), 940px) - 110px) * 1488 / 942); }
+@media (max-width: 900px) { .hero .tablero { min-height: 0; } .lienzo { max-width: none; } }
+/* La acción de la barra conserva su tamaño compacto también en celulares */
+.barra .placa-barra { min-height: 36px; }
+
+/* Botón de pausa de la cinta de constructoras (lo crea app.js solo si la cinta corre) */
+.clientes .contenedor { grid-template-columns: 12.5rem minmax(0, 1fr) auto; }
+.pausar-cinta { align-self: center; display: grid; place-items: center; width: 36px; height: 36px; margin-left: 16px; padding: 0; background: transparent; border: 1px solid #34342F; border-radius: var(--radio); color: var(--texto); cursor: pointer; transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui); }
+.pausar-cinta:focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .pausar-cinta:hover { border-color: #55554E; color: var(--tinta); } }
+.cinta.pausada .lista-clientes { animation-play-state: paused; }
+/* La losa reticular (foto apaisada) llena el panel vertical recortada al centro */
+.sistema-imagen picture { display: contents; }
+.sistema-imagen img { object-position: 50% 50%; }
+@media (max-width: 900px) {
+  .clientes .contenedor { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "titulo boton" "cinta cinta"; }
+  .clientes h2 { grid-area: titulo; }
+  .cinta { grid-area: cinta; }
+  .pausar-cinta { grid-area: boton; align-self: end; margin: 0 0 2px 12px; }
+}

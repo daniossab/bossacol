@@ -336,6 +336,31 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   io.observe(lista);
 })();
 
+/* Cinta de constructoras: se duplica la lista para un desplazamiento continuo (sin JS o con reduced-motion queda quieta y en varias líneas) */
+(function () {
+  const cinta = $(".cinta"), lista = cinta && $(".lista-clientes", cinta);
+  if (!lista || sinMovimiento()) return;
+  $$("li", lista).forEach(li => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); lista.appendChild(c); });
+  cinta.classList.add("corriendo");
+  // Velocidad fija (~40 px/s) sin importar cuántas constructoras haya
+  cinta.style.setProperty("--duracion-cinta", `${Math.round(lista.scrollWidth / 2 / 40)}s`);
+  // Botón para detener y reanudar la cinta (también en pantallas táctiles, donde no hay hover)
+  const icono = { pausa: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>`,
+                  seguir: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>` };
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "pausar-cinta";
+  const pintar = quieta => {
+    cinta.classList.toggle("pausada", quieta);
+    boton.setAttribute("aria-label", quieta ? "Reanudar la cinta de constructoras" : "Pausar la cinta de constructoras");
+    boton.setAttribute("aria-pressed", String(quieta));
+    boton.innerHTML = quieta ? icono.seguir : icono.pausa;
+  };
+  pintar(false);
+  boton.addEventListener("click", () => pintar(!cinta.classList.contains("pausada")));
+  cinta.after(boton);
+})();
+
 /* "Por qué aligerar": las barras de peso se miden una vez al entrar en vista (sin JS o con reduced-motion se ven llenas) */
 (function () {
   const fig = $("#comparativa");
@@ -660,7 +685,7 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   const decodificar = src => { const im = new Image(); im.src = src; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
   const listas = Promise.all($$("img.cuadro", fig).map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())
     .concat(["/img/losa-mascara-porones.png", "/img/losa-mascara-desmolde.png"].map(decodificar)));
-  const entrada = new Promise(r => setTimeout(r, 700));
+  const entrada = new Promise(r => setTimeout(r, 1000)); // la columna clara termina de abrirse
   const enVista = new Promise(r => {
     if (!("IntersectionObserver" in window)) return r();
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); r(); } }, { threshold: .3 });

@@ -1168,3 +1168,48 @@ h2.titular span { font-weight: 450; font-stretch: 100%; letter-spacing: -0.01em;
   .tira-armado { padding-bottom: 12px; }
 }
 @media (max-width: 340px) { .hero-acciones { flex-wrap: wrap; } }
+
+/* Menú superior como increase.com: cada enlace es una pastilla de 8 px que se rellena de gris claro al pasar el mouse
+   (y queda rellena en la página actual). Solo escritorio; en celular el menú desplegable sigue igual */
+@media (min-width: 901px) {
+  .barra .menu { gap: 4px; margin-left: 16px; }
+  .barra .menu a { padding: 7px 12px; border-radius: var(--radio); transition: background-color 150ms var(--ease-ui), color 150ms var(--ease-ui); }
+  .barra .menu a[aria-current="page"] { background: #EFEFEA; font-weight: 600; }
+  .barra .menu a:focus-visible { outline: 2px solid #14170A; outline-offset: 2px; }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .barra .menu a:hover { background: #EFEFEA; color: #14170A; }
+}
+
+/* Paneles desplegables del menú (Tienda y Guías), al estilo increase.com: tarjeta blanca de 14 px bajo la barra,
+   lista con íconos en cuadros grises a la izquierda y dos tarjetas con imagen a la derecha. Solo escritorio */
+.panel-menu { display: none; }
+@media (min-width: 901px) {
+  .barra .menu { position: relative; height: var(--alto-barra); }
+  .barra .menu > li { position: static; }
+  .panel-menu { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; position: absolute; top: calc(100% - 6px); left: calc(-8px - var(--corrimiento, 0px)); z-index: 60; width: min(800px, calc(100vw - 48px)); padding: 10px; background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: var(--radio-panel); box-shadow: 0 1px 2px rgba(20, 23, 10, .06), 0 18px 48px -12px rgba(20, 23, 10, .22); visibility: hidden; opacity: 0; transform: translateY(-4px) scale(.985); transform-origin: 20% 0; transition: opacity 120ms var(--ease-ui), transform 120ms var(--ease-ui), visibility 0s linear 120ms; }
+  .panel-menu::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; } /* puente: el mouse no pierde el panel al bajar */
+  .con-panel.abierto .panel-menu { visibility: visible; opacity: 1; transform: none; transition: opacity 180ms var(--ease-ui), transform 220ms cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+  .con-panel.abierto.sin-entrada .panel-menu { transition: none; }
+  .barra .menu .con-panel.abierto > a { background: #EFEFEA; color: #14170A; }
+  .panel-lista { display: grid; align-content: start; gap: 2px; margin: 0; padding: 6px; list-style: none; }
+  .barra .menu .panel-menu a { padding: 0; border-radius: 10px; font-weight: 400; font-size: inherit; color: inherit; background: none; }
+  .barra .menu .panel-lista a { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px 12px; }
+  .panel-icono { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radio); background: #F2F2EE; border: 1px solid #E7E7E1; color: #14170A; transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui); }
+  .panel-lista strong, .panel-tarjeta strong { display: block; font-size: .98rem; font-weight: 600; line-height: 1.25; color: #14170A; }
+  .panel-lista strong + span, .panel-tarjeta strong + span { display: block; margin-top: 2px; font-size: .86rem; line-height: 1.35; color: #5C5C55; }
+  .barra .menu .panel-lista a[aria-current="page"] { background: #F6F6F2; }
+  .panel-tarjetas { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; }
+  .barra .menu .panel-menu a.panel-tarjeta { position: relative; display: block; min-height: 150px; padding: 18px 20px; overflow: hidden; background: #F4F4F0; border-radius: 12px; isolation: isolate; }
+  .panel-tarjeta > span { position: relative; z-index: 1; display: block; max-width: 9.5em; }
+  .panel-tarjeta img { position: absolute; z-index: 0; right: -14px; bottom: -24px; width: 128px; height: 128px; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 24px -10px rgba(20, 23, 10, .35); transform: rotate(-6deg); transition: transform 300ms cubic-bezier(.16, 1, .3, 1); }
+}
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .barra .menu .panel-lista a:hover { background: #F6F6F2; }
+  .panel-lista a:hover .panel-icono { background: #14170A; border-color: #14170A; color: #C4D76A; }
+  .barra .menu .panel-menu a.panel-tarjeta:hover { background: #EEEEE8; }
+  .panel-tarjeta:hover img { transform: rotate(-3deg) translate(-4px, -4px); }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  .panel-menu, .con-panel.abierto .panel-menu { transform: none; transition: opacity 120ms linear, visibility 0s; }
+}

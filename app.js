@@ -327,6 +327,110 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("click", e => { if (menu.classList.contains("abierto") && !e.target.closest("#menu, #hamburguesa")) abrirMenu(false); });
 
+/* Paneles desplegables del menú en escritorio (Tienda y Guías), al estilo increase.com.
+   El enlace principal sigue llevando a su página; el panel se abre al pasar el mouse o al llegar con el teclado */
+(function () {
+  const ic = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICONOS = {
+    bloque: ic('<path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'),
+    laminas: ic('<path d="m12 4 9 4-9 4-9-4 9-4Z"/><path d="m3 12 9 4 9-4M3 16l9 4 9-4"/>'),
+    corte: ic('<path d="M4 20h16M6 20V9h12v11"/><path d="M9 9V5m6 4V5M6 14h12" stroke-dasharray="2 2.5"/>'),
+    medida: ic('<path d="M3 17 17 3l4 4L7 21H3v-4Z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/>'),
+    losa: ic('<path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><rect x="3" y="3" width="18" height="18" rx="2"/>'),
+    caminos: ic('<path d="M6 3v6a6 6 0 0 0 6 6h6"/><path d="m15 12 3 3-3 3M6 21v-6"/>'),
+    lista: ic('<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/>'),
+    densidad: ic('<circle cx="7" cy="7" r="1.6"/><circle cx="17" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/><rect x="3" y="3" width="18" height="18" rx="2"/>'),
+    precio: ic('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="8" cy="8" r="1.5"/>')
+  };
+  const PANELES = {
+    "/tienda/": {
+      nombre: "Tienda",
+      items: [
+        ["/tienda/laminas-de-icopor/", "laminas", "Láminas de icopor", "2,00 × 1,00 m en espesores de 2 a 30 cm"],
+        ["/tienda/#bloque-madre", "bloque", "Bloque madre", "Bloque de 2 × 1 × 0,6 m para corte y fabricación"],
+        ["/tienda/#lamina-medida", "corte", "Láminas a la medida", "Cortamos la lámina con tus medidas"],
+        ["/tienda/#bloque-medida", "medida", "Bloques a la medida", "En densidades de 15, 20 y 30 kg/m³"]
+      ],
+      tarjetas: [
+        ["/tienda/", "Toda la tienda", "Arma tu pedido y te cotizamos por WhatsApp", "/img/tienda-lamina-480.jpg"],
+        ["/porones-de-icopor/", "Porones para losas", "Casetones a la medida con despiece sin costo", "/img/obra-instalacion-600.jpg"]
+      ]
+    },
+    "/guias/": {
+      nombre: "Guías",
+      items: [
+        ["/guias/losa-aligerada-eps/", "losa", "Qué es una losa aligerada", "Cómo funciona y cómo se arma con icopor"],
+        ["/guias/casetones-recuperables-vs-perdidos/", "caminos", "Recuperables, perdidos o viguetas", "Qué método de aligeramiento conviene"],
+        ["/guias/instalar-porones/", "lista", "Instalar porones en obra", "5 claves antes y durante la fundida"],
+        ["/guias/densidad-icopor/", "densidad", "Densidad del icopor", "15, 20 o 30 kg/m³ y cuándo usar cada una"],
+        ["/guias/precio-casetones/", "precio", "Precio de los casetones", "Los factores que cambian la cotización"]
+      ],
+      tarjetas: [
+        ["/guias/", "Todas las guías técnicas", "Para ingenieros, maestros de obra y constructoras", "/img/losa-reticular-desde-abajo-800.jpg"],
+        ["/cotizar/", "Cotizar con tus planos", "Te enviamos el despiece y la cotización", "/img/losa-paso-2-800.jpg"]
+      ]
+    }
+  };
+  const aqui = location.pathname;
+  const items = [];
+  $$("#menu > li > a").forEach(a => {
+    const datos = PANELES[a.getAttribute("href")];
+    if (!datos) return;
+    const li = a.parentElement, id = `panel-${datos.nombre.toLowerCase().replace("í", "i")}`;
+    const panel = document.createElement("div");
+    panel.className = "panel-menu";
+    panel.id = id;
+    panel.innerHTML = `
+      <ul class="panel-lista">${datos.items.map(([href, i, t, d]) => `
+        <li><a href="${href}"${href === aqui ? ' aria-current="page"' : ""}><span class="panel-icono">${ICONOS[i]}</span><span><strong>${t}</strong><span>${d}</span></span></a></li>`).join("")}
+      </ul>
+      <div class="panel-tarjetas">${datos.tarjetas.map(([href, t, d, img]) => `
+        <a class="panel-tarjeta" href="${href}"><span><strong>${t}</strong><span>${d}</span></span><img src="${img}" alt="" width="240" height="240" loading="lazy" decoding="async"></a>`).join("")}
+      </div>`;
+    li.classList.add("con-panel");
+    li.append(panel);
+    items.push(li);
+  });
+  if (!items.length) return;
+  const escritorio = matchMedia("(min-width: 901px)");
+  let abierto = null, tAbrir = 0, tCerrar = 0, saltarFoco = false;
+  const mostrar = li => {
+    clearTimeout(tAbrir); clearTimeout(tCerrar);
+    if (abierto === li) return;
+    const cambio = !!abierto;
+    if (abierto) abierto.classList.remove("abierto");
+    li.classList.toggle("sin-entrada", cambio); // de un panel a otro: cambia sin volver a animar la entrada
+    li.classList.add("abierto");
+    abierto = li;
+    // Si el panel no cabe a la derecha (pantallas de 901 a ~1200 px), se corre a la izquierda
+    const panel = li.querySelector(".panel-menu");
+    panel.style.removeProperty("--corrimiento");
+    const sobra = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - 24);
+    if (sobra > 0) panel.style.setProperty("--corrimiento", `${Math.ceil(sobra)}px`);
+  };
+  const cerrar = () => { clearTimeout(tAbrir); if (abierto) abierto.classList.remove("abierto"); abierto = null; };
+  items.forEach(li => {
+    li.addEventListener("pointerenter", e => {
+      if (e.pointerType !== "mouse" || !escritorio.matches) return;
+      clearTimeout(tCerrar); clearTimeout(tAbrir);
+      tAbrir = setTimeout(() => mostrar(li), abierto ? 0 : 90);
+    });
+    li.addEventListener("pointerleave", e => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(tAbrir);
+      tCerrar = setTimeout(cerrar, 220);
+    });
+    li.addEventListener("focusin", () => { if (saltarFoco) { saltarFoco = false; return; } if (escritorio.matches) mostrar(li); });
+    li.addEventListener("focusout", e => { if (!li.contains(e.relatedTarget)) { if (abierto === li) cerrar(); } });
+    li.addEventListener("keydown", e => {
+      if (e.key === "Escape" && abierto === li) { e.stopPropagation(); cerrar(); saltarFoco = true; li.querySelector("a").focus(); saltarFoco = false; }
+    });
+    li.querySelectorAll(".panel-menu a").forEach(a => a.addEventListener("click", cerrar));
+  });
+  escritorio.addEventListener("change", cerrar);
+  document.addEventListener("click", e => { if (abierto && !abierto.contains(e.target)) cerrar(); });
+})();
+
 /* "Del plano a la losa": un solo revelado escalonado, una vez */
 (function () {
   const sis = $("#sistema"), lista = $(".pasos-sistema");

@@ -385,14 +385,16 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
    Cada foto de #obras es un enlace a la foto grande (sirve sin JS). Con JS se abre en un <dialog> a pantalla
    completa: la foto crece desde su miniatura, flechas y teclado para pasar, deslizar en el celular, Esc para cerrar. */
 (function () {
-  const enlaces = $$("#obras .ampliar");
+  // También las fotos de obra dentro de un artículo (.fotos-par con data-obra en la figura), como en las páginas por municipio
+  const enlaces = $$("#obras .ampliar, .fotos-par .ampliar");
   if (!enlaces.length || !window.HTMLDialogElement) return;
   const fotos = enlaces.map(a => {
-    const img = $("img", a), obra = a.closest(".obra");
+    const img = $("img", a), obra = a.closest(".obra") || a.closest("[data-obra]");
     return { a, img, jpg: a.getAttribute("href"), alt: img.alt,
              // Solo si la miniatura trae su versión AVIF (las obras nuevas pueden llegar solo en JPG)
              avif: $("source[type=\"image/avif\"]", a) ? a.getAttribute("href").replace(/\.jpg$/, ".avif") : "",
-             pie: $("figcaption", a.closest("figure")).textContent, obra: $("h3", obra).textContent };
+             pie: a.dataset.pie || $("figcaption", a.closest("figure")).textContent,
+             obra: obra.dataset.obra || $("h3", obra).textContent };
   });
   const flecha = d => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="${d}"/></svg>`;
   const visor = document.createElement("dialog");

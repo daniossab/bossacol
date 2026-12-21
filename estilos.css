@@ -744,12 +744,12 @@ picture source { display: none; } /* con <picture> en display: contents, el <sou
 .obra-fotos .ampliar { position: relative; display: block; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--gris); cursor: zoom-in; }
 .obra-fotos .ampliar picture { display: contents; }
 .obra-fotos .ampliar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
-.obra-fotos .ampliar::after { content: ""; position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; background: var(--fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F3F3EF' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") no-repeat center; opacity: 0; transform: scale(.9); transition: opacity 180ms ease, transform 220ms var(--ease-out); }
-.obra-fotos .ampliar:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; }
-.obra-fotos .ampliar:focus-visible::after { opacity: 1; transform: none; }
+.obra-fotos .ampliar::after, .fotos-par .ampliar::after { content: ""; position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; background: var(--fondo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F3F3EF' stroke-width='2.5' stroke-linecap='square'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") no-repeat center; opacity: 0; transform: scale(.9); transition: opacity 180ms ease, transform 220ms var(--ease-out); }
+.obra-fotos .ampliar:focus-visible, .fotos-par .ampliar:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; }
+.obra-fotos .ampliar:focus-visible::after, .fotos-par .ampliar:focus-visible::after { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) {
-  .obra-fotos .ampliar:hover img { transform: scale(1.045); }
-  .obra-fotos .ampliar:hover::after { opacity: 1; transform: none; }
+  .obra-fotos .ampliar:hover img, .fotos-par .ampliar:hover img { transform: scale(1.045); }
+  .obra-fotos .ampliar:hover::after, .fotos-par .ampliar:hover::after { opacity: 1; transform: none; }
 }
 @media (max-width: 1100px) { .obra-fotos .ampliar { flex: none; aspect-ratio: 3 / 4; } }
 
@@ -854,6 +854,17 @@ details[open] > summary .signo::after { transform: rotate(0deg); }
 @media (prefers-reduced-motion: reduce) {
   .accion-movil, .accion-movil.visible, .whatsapp, .whatsapp.oculto { transition: opacity 150ms ease, visibility 0s !important; transform: none !important; }
   .accion-movil:not(.visible) { opacity: 0; }
-  .obra-fotos .ampliar img { transition: none; }
+  .obra-fotos .ampliar img, .fotos-par .ampliar img { transition: none; }
   .accion-movil .accion-wa:active, .visor button:active { transform: none; }
 }
+
+/* ===== Páginas por municipio (21 dic 2026): /aligeramiento-de-losas/{municipio}/ =====
+   Plantilla de artículo y, debajo, en la misma página, los tableros de obras y de preguntas de la portada. */
+.pagina .contenedor > .tablero + .tablero { margin-top: var(--e2); }
+@media (max-width: 640px) { .pagina .contenedor > .tablero + .tablero { margin-top: 14px; } }
+/* Fotos de obra dentro de un artículo: abren el mismo visor que las de #obras */
+.fotos-par .ampliar { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--gris); cursor: zoom-in; }
+.fotos-par .ampliar picture { display: contents; }
+.fotos-par .ampliar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+/* Municipios con página propia en la fila Zona del pie: subrayados para que se lean como enlaces dentro de la lista */
+.zona-pie a { display: inline; padding: 0; color: var(--tinta); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: .2em; }

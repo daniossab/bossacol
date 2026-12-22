@@ -3,7 +3,7 @@
    ahorro de datos se ve la imagen fija. Cada paso de la lista se marca mientras ocurre y se puede tocar para verlo.
    El código fuente de la escena está en la carpeta "animacion-losa-3d" del proyecto, fuera del sitio. */
 (function () {
-  const ESCENA = "/losa-3d.js?v=20261222a";
+  const ESCENA = "/losa-3d.js?v=20261222b";
   const fig = document.getElementById("losa3d"), filas = [...document.querySelectorAll(".pasos-sistema .paso-sistema")];
   if (!fig || !filas.length || !("IntersectionObserver" in window)) return;
   const rm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -13,13 +13,37 @@
                   seguir: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>' };
 
   let escena, pasos, cuadros, duracion, cargando, lienzo;
-  let t = 0, actual = -1, corre = !rm.matches, aLaVista = false, cuadro = 0, antes = 0, salto = 0;
+  let t = 0, actual = -1, corre = !rm.matches, aLaVista = false, cuadro = 0, antes = 0, salto = 0, pedido = 0, lista = false;
 
   const boton = document.createElement("button");
   boton.type = "button"; boton.className = "losa3d-pausa";
-  const rotulo = document.createElement("p");
-  rotulo.className = "losa3d-paso"; rotulo.setAttribute("aria-hidden", "true");
   const pintarBoton = () => { boton.innerHTML = corre ? ICONO.pausa : ICONO.seguir; boton.setAttribute("aria-label", corre ? "Pausar la animación" : "Reproducir la animación"); };
+
+  // La lista funciona desde el inicio, con o sin 3D: cada número es un botón. En celular solo se ve el texto del paso actual
+  const seccion = document.getElementById("sistema");
+  filas.forEach((li, i) => {
+    const n = li.querySelector(".num"), b = document.createElement("button"), a = document.createElement("span");
+    b.type = "button"; b.className = "num"; b.textContent = n.textContent; b.setAttribute("aria-label", "Paso " + (i + 1) + ": " + li.querySelector("h3").textContent); n.replaceWith(b);
+    a.className = "avance-paso"; a.setAttribute("aria-hidden", "true"); li.append(a);
+    li.style.setProperty("--i", i + 1);
+    li.addEventListener("click", () => { if (!String(getSelection())) irA(i); });
+  });
+  seccion.classList.add("pasos-vivos");
+  function marcar(i) {
+    if (i === actual) return;
+    actual = i;
+    filas.forEach((li, n) => { const b = li.querySelector(".num"); li.classList.toggle("actual", n === i); n === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+  }
+  marcar(0);
+
+  // Al llegar desde otra página con /#sistema, lo de arriba cambia de alto mientras carga y la sección queda corrida: se reacomoda una vez, si la persona no se ha movido
+  const entrada = performance.getEntriesByType("navigation")[0];
+  if (location.hash === "#sistema" && entrada && entrada.type === "navigate") {
+    let quieta = true;
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) => addEventListener(e, () => { quieta = false; }, { once: true, passive: true }));
+    const acomodar = () => document.fonts.ready.then(() => requestAnimationFrame(() => { if (quieta) seccion.scrollIntoView({ behavior: "instant" }); }));
+    document.readyState === "complete" ? acomodar() : addEventListener("load", acomodar, { once: true });
+  }
 
   function cargar() {
     return cargando || (cargando = (async () => {
@@ -29,36 +53,25 @@
       medir();
       // Se dibuja una vez cada paso antes de mostrarla: así ningún material se compila a mitad de la animación
       for (const s of [2, 8.8, 11, ...cuadros, 41]) { escena.dibujar(s); await new Promise(r => setTimeout(r, 16)); }
-      fig.append(lienzo, rotulo, boton);
-      filas.forEach((li, i) => {
-        const h = li.querySelector("h3"), b = document.createElement("button"), a = document.createElement("span");
-        b.type = "button"; b.className = "ir-paso"; b.append(...h.childNodes); h.append(b);
-        a.className = "avance-paso"; a.setAttribute("aria-hidden", "true"); li.append(a);
-        li.addEventListener("click", () => { if (!String(getSelection())) irA(i); });
-      });
-      document.getElementById("sistema").classList.add("con-proceso3d");
-      lienzo.addEventListener("webglcontextlost", () => { corre = false; cancelAnimationFrame(cuadro); cuadro = 0; fig.classList.remove("lista"); boton.hidden = rotulo.hidden = true; });
-      new ResizeObserver(() => { medir(); if (!cuadro) dibujar(); }).observe(fig);
-      if (rm.matches) t = cuadros[0];
+      fig.append(lienzo, boton);
+      lienzo.addEventListener("webglcontextlost", () => { corre = false; cancelAnimationFrame(cuadro); cuadro = 0; fig.classList.remove("lista"); boton.hidden = true; escena = null; lista = false; });
+      new ResizeObserver(() => { medir(); if (!cuadro && escena) dibujar(); }).observe(fig);
+      t = rm.matches ? cuadros[pedido] : pedido ? pasos[pedido] + .02 : 0; lista = true;
       pintarBoton(); dibujar(); fig.classList.add("lista"); seguir();
     })().catch(() => { fig.classList.remove("lista"); }));
   }
 
   /* ---------- Reloj ---------- */
   let dpr = Math.min(devicePixelRatio || 1, movil ? 1.75 : 2), medidos = 0, suma = 0, previo = 0, fijo = false, ancho = 0, alto = 0;
-  function medir() { ancho = fig.clientWidth; alto = fig.clientHeight; if (ancho && alto) escena.medir(ancho, alto, dpr); }
+  function medir() { if (!escena) return; ancho = fig.clientWidth; alto = fig.clientHeight; if (ancho && alto) escena.medir(ancho, alto, dpr); }
   function dibujar() {
     escena.dibujar(t);
     // Entra y sale con un fundido para que el ciclo no salte
     lienzo.style.opacity = corre ? Math.min(1, t / .5, (duracion - t) / .6) : 1;
     let i = pasos.length - 1; while (i && pasos[i] > t + .001) i--;
-    if (i !== actual) {
-      actual = i;
-      filas.forEach((li, n) => { const b = li.querySelector(".ir-paso"); li.classList.toggle("actual", n === i); n === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
-      rotulo.innerHTML = "<b>" + (i + 1) + "</b> " + filas[i].querySelector("h3").textContent;
-    }
+    marcar(i);
     const fin = i < pasos.length - 1 ? pasos[i + 1] : duracion, k = (t - pasos[i]) / (fin - pasos[i]);
-    fig.style.setProperty("--avance", k); filas[i].style.setProperty("--avance", k);
+    filas[i].style.setProperty("--avance", k);
   }
   function latido(ahora) {
     cuadro = requestAnimationFrame(latido);
@@ -81,6 +94,7 @@
   function irA(i) {
     const c = fig.getBoundingClientRect();
     if (c.bottom < 160 || c.top > innerHeight - 160) fig.scrollIntoView({ block: "center", behavior: rm.matches ? "auto" : "smooth" });
+    if (!lista) { pedido = i; return marcar(i); }
     clearTimeout(salto); lienzo.classList.add("salta");
     salto = setTimeout(() => {
       if (corre || !rm.matches) { t = pasos[i] + (i ? .02 : .5); corre = true; } else t = cuadros[i];

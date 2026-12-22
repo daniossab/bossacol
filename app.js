@@ -661,9 +661,10 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   };
   const ESTADO = {
     c2: [{ clipPath: "inset(0% 0% 100% 0%)", transform: "translateY(-4%)" }, { clipPath: "inset(0% 0% 0% 0%)", transform: "translateY(0%)" }],
-    c3: [{ clipPath: barrido(-606) }, { clipPath: barrido(105) }],
+    c3: [{ clipPath: barrido(-690) }, { clipPath: barrido(105) }],
+    // Los dos recortes empiezan y terminan fuera de la losa con su sombra: si no, la sombra queda cortada en la esquina
     // Concreto: charco que se extiende desde la esquina del fondo, achatado al plano de la losa (ry = 0,6 rx)
-    c4: [{ clipPath: "ellipse(0% 0% at 30.5% 5.8%)" }, { clipPath: "ellipse(94.1% 89.2% at 30.5% 5.8%)" }]
+    c4: [{ clipPath: "ellipse(0% 0% at 30.5% 5.8%)" }, { clipPath: "ellipse(112% 106.2% at 30.5% 5.8%)" }]
   };
   const PERIODO = [0, 700, 1500, 1500, 1800, 1700]; // transición + pausa de cada paso (ms); total ≈ 7 s
   const menos = () => rm.matches;

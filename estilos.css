@@ -1262,29 +1262,53 @@ h2.titular span { font-weight: 450; font-stretch: 100%; letter-spacing: -0.01em;
 .con-3d .pista-giro { opacity: 1; }
 .con-3d.girado .pista-giro { opacity: 0; }
 
-/* ===== «Del plano a la losa» en 3D (22 dic 2026) =====
-   proceso3d.js pone el lienzo encima de la imagen fija y marca en la lista el paso que está ocurriendo */
-.losa3d { background: #191918; }
+/* ===== «Del plano a la losa» en 3D, en una sola pantalla (22 dic 2026) =====
+   proceso3d.js pone el lienzo encima de la imagen fija y marca en la lista el paso que está ocurriendo.
+   Título, pasos y animación caben juntos en el alto visible (sin la barra): los tamaños dependen de svh */
+.sistema { scroll-margin-top: var(--alto-barra); }
+.sistema .contenedor { display: grid; }
+.sistema .sistema-cuerpo { display: contents; }
+.sistema h2.titular { grid-area: titulo; max-width: none; margin: 0; }
+.sistema .pasos-sistema { grid-area: pasos; }
+.sistema-imagen.losa3d { grid-area: figura; order: 0; position: relative; top: auto; width: 100%; height: 100%; aspect-ratio: auto; background: #191918; }
+.sistema-imagen.losa3d img { position: absolute; inset: 0; transition: opacity 400ms ease; }
+.losa3d.lista img { opacity: 0; }
 .losa3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: filter 140ms ease; }
 .losa3d canvas.salta { filter: brightness(0); }
-.losa3d img { transition: opacity 400ms ease; }
-.losa3d.lista img { opacity: 0; }
-.losa3d-pausa { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: rgba(11, 11, 11, .72); border: 1px solid #45453F; border-radius: var(--radio); color: var(--tinta); cursor: pointer; transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui); }
-.losa3d-paso { display: none; }
+.losa3d-pausa { position: absolute; left: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: rgba(11, 11, 11, .72); border: 1px solid #45453F; border-radius: var(--radio); color: var(--tinta); cursor: pointer; transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui); }
 @media (hover: hover) and (pointer: fine) { .losa3d-pausa:hover { background: #0B0B0B; border-color: #77776E; } }
-.con-proceso3d .paso-sistema { position: relative; cursor: pointer; }
-.con-proceso3d .paso-sistema .num, .con-proceso3d .paso-sistema h3 { transition: color 250ms ease; }
-.con-proceso3d .paso-sistema:not(.actual) .num { color: var(--suave); }
-.con-proceso3d .paso-sistema:not(.actual) h3 { color: var(--texto); }
-@media (hover: hover) and (pointer: fine) { .con-proceso3d .paso-sistema:hover h3 { color: var(--tinta); } }
-.ir-paso { padding: 0; background: none; border: 0; color: inherit; font: inherit; font-stretch: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.losa3d [hidden] { display: none; }
+.pasos-vivos .paso-sistema { position: relative; cursor: pointer; }
+.pasos-vivos .paso-sistema .num, .pasos-vivos .paso-sistema h3 { transition: color 250ms ease; }
+.pasos-vivos .paso-sistema:not(.actual) .num { color: var(--suave); }
+.pasos-vivos .paso-sistema:not(.actual) h3 { color: var(--texto); }
+@media (hover: hover) and (pointer: fine) { .pasos-vivos .paso-sistema:hover h3 { color: var(--tinta); } }
+button.num { padding: 0; background: none; border: 0; font-family: inherit; text-align: left; cursor: pointer; }
 .avance-paso { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--lima); transform: scaleX(var(--avance, 0)); transform-origin: 0 50%; opacity: 0; transition: opacity 250ms ease; }
 .paso-sistema.actual .avance-paso { opacity: 1; }
-@media (max-width: 900px) {
-  /* La lista queda debajo del panel: el nombre del paso va también dentro de él */
-  .sistema-imagen.losa3d { position: relative; top: auto; aspect-ratio: 4 / 5; max-height: 78svh; width: 100%; }
-  .losa3d-paso { position: absolute; left: 12px; right: 64px; bottom: 12px; display: flex; align-items: center; gap: 10px; min-height: 40px; width: fit-content; max-width: calc(100% - 76px); padding: 6px 14px; overflow: hidden; background: rgba(11, 11, 11, .72); border: 1px solid #45453F; border-radius: var(--radio); color: var(--tinta); font-size: .95rem; font-weight: 650; line-height: 1.2; }
-  .losa3d-paso b { color: var(--lima); }
-  .losa3d-paso::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--lima); transform: scaleX(var(--avance, 0)); transform-origin: 0 50%; }
+@media (min-width: 901px) {
+  .sistema { display: grid; min-height: calc(100vh - var(--alto-barra)); min-height: calc(100svh - var(--alto-barra)); padding: clamp(16px, 3svh, 44px) 0; }
+  .sistema .contenedor { grid-template: "titulo figura" auto "pasos figura" minmax(0, 1fr) / minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(12px, 2.4svh, 32px) clamp(32px, 5vw, 72px); max-height: 940px; margin-block: auto; height: 100%; }
+  .sistema h2.titular { font-size: clamp(1.4rem, min(2.3vw, 3.8svh), 2.3rem); }
+  .sistema .pasos-sistema { display: grid; }
+  .sistema .paso-sistema { align-content: center; gap: 2px 14px; padding: clamp(5px, 1.2svh, 20px) 0; }
+  .sistema .paso-sistema .num { align-self: start; line-height: 1.3; font-size: clamp(1rem, 2.3svh, 1.2rem); }
+  .sistema .paso-sistema h3 { font-size: clamp(1rem, 2.3svh, 1.2rem); }
+  .sistema .paso-sistema p { max-width: none; font-size: clamp(.875rem, 1.95svh, 1rem); line-height: 1.45; }
 }
-.losa3d [hidden] { display: none; }
+@media (max-width: 900px) {
+  /* Los cinco números son pestañas; debajo, el texto del paso que se está viendo */
+  .sistema { padding: 16px 0 14px; }
+  .sistema .contenedor { grid-template: "titulo" auto "figura" minmax(190px, 1fr) "pasos" auto / minmax(0, 1fr); gap: 12px; min-height: calc(100vh - var(--alto-barra) - 30px - var(--fija, 0px)); min-height: calc(100svh - var(--alto-barra) - 30px - var(--fija, 0px)); }
+  .sistema h2.titular { font-size: clamp(1.05rem, min(5vw, 2.9svh), 1.7rem); line-height: 1.18; }
+  .pasos-vivos .pasos-sistema { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: 40px auto 1fr; column-gap: 6px; border: 0; }
+  .pasos-vivos .paso-sistema { display: contents; }
+  .pasos-vivos .paso-sistema .num { grid-area: 1 / var(--i); text-align: center; font-size: 1rem; line-height: 1; border-bottom: 2px solid #34342F; }
+  .pasos-vivos .paso-sistema .avance-paso { grid-area: 1 / var(--i); position: relative; left: auto; right: auto; bottom: auto; align-self: end; }
+  .pasos-vivos .paso-sistema h3 { grid-area: 2 / 1 / 3 / -1; margin-top: 10px; font-size: 1.05rem; }
+  .pasos-vivos .paso-sistema p { grid-area: 3 / 1 / 4 / -1; margin-top: 3px; max-width: none; font-size: .9rem; line-height: 1.4; }
+  .pasos-vivos .paso-sistema h3, .pasos-vivos .paso-sistema p { opacity: 1; transition: opacity 220ms ease; }
+  .pasos-vivos .paso-sistema:not(.actual) h3, .pasos-vivos .paso-sistema:not(.actual) p { opacity: 0; visibility: hidden; transition: none; }
+}
+@media (max-width: 640px) { .sistema { --fija: 69px; } } /* barra fija de cotizar */
+@media (min-width: 641px) and (max-width: 900px) { .pasos-vivos .paso-sistema h3, .pasos-vivos .paso-sistema p { padding-right: 84px; } } /* deja libre el botón de WhatsApp */

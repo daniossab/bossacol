@@ -6,22 +6,30 @@ const WHATSAPP = "573104361293"; // número con indicativo, sin "+" ni espacios
    del fragmento de evento: "AW-123456789/AbCdEfGh" → id "AW-123456789", etiqueta "AbCdEfGh".
    Sin "etiqueta" ni "id" no se carga nada de Google. */
 const ADS = { etiqueta: "GTM-PRPZLSKX", id: "AW-18585054540", cotizacion: "ifCYCLywl8odEMzahZ5F", whatsapp: "GfDwCL-wl8odEMzahZ5F", llamada: "hOlGCMKwl8odEMzahZ5F" };
-if (ADS.etiqueta || ADS.id) {
+/* Google Analytics 4: ID de medición del flujo "Sitio web Bossa" (propiedad bossacol.com).
+   Vacío = no se carga Analytics. Las conversiones de Ads siguen aparte. */
+const ANALYTICS = "G-7JB90Z0JVL";
+const EVENTOS_GA = { cotizacion: "generate_lead", whatsapp: "clic_whatsapp", llamada: "clic_llamada" };
+if (ADS.etiqueta || ADS.id || ANALYTICS) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   gtag("js", new Date());
-  if (!ADS.etiqueta) gtag("config", ADS.id);
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = ADS.etiqueta
-    ? "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(ADS.etiqueta)
-    : "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ADS.id);
-  document.head.appendChild(s);
+  if (!ADS.etiqueta && ADS.id) gtag("config", ADS.id);
+  if (ANALYTICS) gtag("config", ANALYTICS);
+  const cargar = ruta => {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/" + ruta;
+    document.head.appendChild(s);
+  };
+  if (ADS.etiqueta) cargar("gtm.js?id=" + encodeURIComponent(ADS.etiqueta));
+  if (ANALYTICS || !ADS.etiqueta) cargar("gtag/js?id=" + encodeURIComponent(ANALYTICS || ADS.id));
 }
 // Solo se envía el tipo de acción: nunca el nombre, el teléfono ni los datos del cotizador
 function convertir(tipo) {
-  if (!ADS.id || !ADS[tipo] || typeof window.gtag !== "function") return;
-  gtag("event", "conversion", { send_to: ADS.id + "/" + ADS[tipo] });
+  if (typeof window.gtag !== "function") return;
+  if (ADS.id && ADS[tipo]) gtag("event", "conversion", { send_to: ADS.id + "/" + ADS[tipo] });
+  if (ANALYTICS && EVENTOS_GA[tipo]) gtag("event", EVENTOS_GA[tipo], { send_to: ANALYTICS });
 }
 // Clics en WhatsApp y en el teléfono, también en los enlaces que se crean después (carrito, cotizador)
 document.addEventListener("click", e => {

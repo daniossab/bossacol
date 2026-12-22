@@ -37,16 +37,16 @@ const DENSIDADES = ["Densidad 15 kg/m³", "Densidad 20 kg/m³", "Densidad 30 kg/
 const PRODUCTOS = [
   { id: "bloque-madre", cat: "bloque", insignia: "2 × 1 × 0,6 m", nombre: "Bloque madre",
     desc: "Bloque macizo de EPS de 2,00 × 1,00 × 0,60 m para corte y fabricación.",
-    etiqueta: "Densidad", opciones: DENSIDADES, img: "tienda-bloque-madre", alt: "Bloque de icopor blanco de forma rectangular" },
+    etiqueta: "Densidad", opciones: DENSIDADES },
   { id: "lamina", cat: "lamina", insignia: "2 × 1 m", nombre: "Lámina de icopor",
     desc: "Lámina de EPS de 2,00 × 1,00 m en densidad 15 kg/m³, para aislamiento, cielos rasos, empaque y manualidades.",
-    etiqueta: "Espesor", opciones: ["2 cm", "5 cm", "10 cm", "15 cm", "20 cm", "25 cm", "30 cm"].map(e => "Espesor " + e), img: "tienda-lamina", alt: "Láminas de icopor de varios espesores apiladas en escalera" },
+    etiqueta: "Espesor", opciones: ["2 cm", "5 cm", "10 cm", "15 cm", "20 cm", "25 cm", "30 cm"].map(e => "Espesor " + e) },
   { id: "lamina-medida", cat: "lamina", insignia: "A la medida", nombre: "Lámina de icopor a la medida",
     desc: "Cortamos la lámina con las medidas que necesites.",
-    etiqueta: "Densidad", opciones: DENSIDADES, medidas: true, img: "tienda-lamina-medida", alt: "Pila de láminas de icopor cortadas a la medida" },
+    etiqueta: "Densidad", opciones: DENSIDADES, medidas: true },
   { id: "bloque-medida", cat: "bloque", insignia: "A la medida", nombre: "Bloque de icopor a la medida",
     desc: "Cortamos el bloque con las medidas que necesites.",
-    etiqueta: "Densidad", opciones: DENSIDADES, medidas: true, img: "tienda-bloque-medida", alt: "Bloques de icopor de distintos tamaños" }
+    etiqueta: "Densidad", opciones: DENSIDADES, medidas: true }
 ];
 
 /* ========= UTILIDADES ========= */
@@ -352,7 +352,7 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
         ["/tienda/#bloque-medida", "medida", "Bloques a la medida", "En densidades de 15, 20 y 30 kg/m³"]
       ],
       tarjetas: [
-        ["/tienda/", "Toda la tienda", "Arma tu pedido y te cotizamos por WhatsApp", "/img/tienda-lamina-480.jpg"],
+        ["/tienda/", "Toda la tienda", "Arma tu pedido y te cotizamos por WhatsApp", "/img/icopor-laminas-480.jpg"],
         ["/porones-de-icopor/", "Porones para losas", "Casetones a la medida con despiece sin costo", "/img/obra-instalacion-600.jpg"]
       ]
     },
@@ -429,6 +429,22 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   });
   escritorio.addEventListener("change", cerrar);
   document.addEventListener("click", e => { if (abierto && !abierto.contains(e.target)) cerrar(); });
+})();
+
+/* Títulos con movimiento: se preparan solo los que aún no se ven y se animan una vez al llegar a ellos (ver estilos.css) */
+(function () {
+  const titulos = $$(".t-aligerar, .t-plano, .t-obras, .t-marca");
+  if (!titulos.length || !("IntersectionObserver" in window) || sinMovimiento()) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("vista"); io.unobserve(e.target);
+  }), { rootMargin: "0px 0px -12% 0px", threshold: .35 });
+  titulos.forEach(t => {
+    if (t.getBoundingClientRect().top < innerHeight) return;
+    $$(".w", t).forEach((w, n) => w.style.setProperty("--n", n));
+    t.classList.add("por-ver");
+    io.observe(t);
+  });
 })();
 
 /* "Del plano a la losa": un solo revelado escalonado, una vez */
@@ -611,12 +627,16 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
 /* ========= HERO: LA LOSA SE ARMA EN 5 PASOS =========
    Cinco renders con el mismo encuadre (img/losa-paso-1..5) apilados. Cada paso imita la acción real:
    los porones se posan (capa con máscara), el acero se tiende a lo largo de las vigas, el concreto se
-   vacía desde la esquina del fondo y en el desmolde caen la formaleta y los porones. Solo transform,
+   vacía desde la esquina del fondo y en el desmolde baja la formaleta y salen los porones, uno tras otro.
+   El concreto del paso 4 es el mismo del paso 5, píxel a píxel: al desmoldar solo se mueven las piezas. Solo transform,
    opacity y clip-path, con la Web Animations API para poder pausar, retomar e invertir sin saltos. */
 (function () {
   const fig = document.getElementById("armado");
   if (!fig || !fig.animate) return;
-  const capa = { c2: $(".c2", fig), c3: $(".c3", fig), c4: $(".c4", fig), c5: $(".c5", fig), d: $(".c4b", fig) };
+  const capa = { c2: $(".c2", fig), c3: $(".c3", fig), c4: $(".c4", fig), c5: $(".c5", fig),
+                 f: $(".pz-formaleta", fig), m1: $(".pz-poron-1", fig), m2: $(".pz-poron-2", fig) };
+  // Cuánto baja cada pieza del desmolde, en % de su propia altura
+  const BAJA = { f: 17, m1: 31, m2: 31 };
   const cota = $(".cota", fig), linea = $(".cota-linea", fig), punto = $(".cota-punto", fig), rotulo = $(".cota-rotulo", fig);
   const botones = $$(".pasos-armado button", fig);
   const avances = botones.map(b => $(".avance", b));
@@ -645,7 +665,7 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
     // Concreto: charco que se extiende desde la esquina del fondo, achatado al plano de la losa (ry = 0,6 rx)
     c4: [{ clipPath: "ellipse(0% 0% at 30.5% 5.8%)" }, { clipPath: "ellipse(94.1% 89.2% at 30.5% 5.8%)" }]
   };
-  const PERIODO = [0, 700, 1500, 1500, 2000, 1300]; // transición + pausa de cada paso (ms); total ≈ 7 s
+  const PERIODO = [0, 700, 1500, 1500, 1800, 1700]; // transición + pausa de cada paso (ms); total ≈ 7 s
   const menos = () => rm.matches;
   const poner = (el, estilo) => Object.assign(el.style, estilo);
 
@@ -655,7 +675,9 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
     const a = el.animate(cuadro, { duration: ms, easing, delay: retraso, fill: "forwards" });
     vivas.add(a);
     if (document.hidden) a.pause();
-    return a.finished.then(() => { try { a.commitStyles(); } catch (e) {} a.cancel(); vivas.delete(a); return true; }, () => false);
+    // Al terminar se fija el último cuadro tal cual: commitStyles puede redondear al revés (0 en vez de 1) según el retraso
+    const { offset, easing: _, ...final } = (Array.isArray(cuadro) ? cuadro[cuadro.length - 1] : cuadro) || {};
+    return a.finished.then(() => { poner(el, final); a.cancel(); vivas.delete(a); return true; }, () => false);
   }
   const espera = ms => animar(fig, [], ms, "linear");
   function detener() {
@@ -668,7 +690,28 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
     const r = menos();
     const vis = (k, nombre) => r ? { opacity: n >= k ? "1" : "0", clipPath: "none", transform: "none" }
                                  : Object.assign({ opacity: "1" }, ESTADO[nombre][n >= k ? 1 : 0]);
-    return { c2: vis(2, "c2"), c3: vis(3, "c3"), c4: vis(4, "c4"), c5: { opacity: n >= 5 ? "1" : "0" }, d: { opacity: "0", transform: r ? "none" : "translateY(5%)" } };
+    return { c2: vis(2, "c2"), c3: vis(3, "c3"), c4: vis(4, "c4"), c5: { opacity: n >= 5 ? "1" : "0" } };
+  }
+  // Piezas del desmolde: "puestas" coinciden con el paso 4 (mostrarlas no se nota y el navegador las sube antes de moverlas)
+  function piezas(puestas) {
+    for (const k in BAJA) poner(capa[k], { opacity: puestas ? "1" : "0", transform: `translateY(${puestas ? 0 : BAJA[k]}%)` });
+  }
+  // Las capas que ya quedaron tapadas por completo dejan de pintarse (n = paso terminado)
+  const base = $(".c1", fig);
+  function tapar(n) {
+    if (menos()) n = 0;
+    [base, capa.c2, capa.c3].forEach(el => poner(el, { visibility: n >= 4 ? "hidden" : "" }));
+    poner(capa.c4, { visibility: n >= 5 ? "hidden" : "" });
+  }
+  // Una pieza se despega un poco, baja y se desvanece. Si la interrumpieron a medio camino, sigue desde donde va
+  function soltar(k, ms, retraso) {
+    const el = capa[k], fin = `translateY(${BAJA[k]}%)`;
+    const y = parseFloat((el.style.transform.match(/translateY\(([\d.]+)/) || [])[1]) || 0;
+    if (y > 0) return Promise.all([animar(el, { transform: fin }, ms * .5, SALIDA), animar(el, { opacity: 0 }, ms * .5, "ease")]);
+    return Promise.all([
+      animar(el, [{ transform: "translateY(0%)", easing: "ease-out" }, { offset: .16, transform: "translateY(1%)", easing: "cubic-bezier(.6, 0, .3, 1)" }, { transform: fin }], ms, "linear", retraso),
+      animar(el, [{ opacity: 1 }, { offset: .56, opacity: 1 }, { opacity: 0 }], ms, "linear", retraso)
+    ]);
   }
   function marcar(n, lleno) {
     botones.forEach((b, i) => {
@@ -684,7 +727,7 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
     poner(cota, { opacity: si ? "1" : "0", visibility: si ? "visible" : "hidden" });
     poner(linea, { clipPath: "inset(0% 0% 0% 0%)" }); poner(rotulo, { opacity: "1" }); poner(punto, { opacity: "1" });
   }
-  function mostrarCota() {
+  function mostrarCota(retraso = 0) {
     if (cotaVisible) return Promise.resolve(true);
     cotaVisible = true;
     poner(cota, { visibility: "visible" });
@@ -692,31 +735,37 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
     poner(cota, { opacity: "1" }); poner(rotulo, { opacity: "0" }); poner(punto, { opacity: "0" });
     poner(linea, { clipPath: "inset(100% 100% 0% 0%)" });
     return Promise.all([
-      animar(punto, { opacity: 1 }, 120, "ease"),
-      animar(linea, { clipPath: "inset(0% 0% 0% 0%)" }, 320, SALIDA),
-      animar(rotulo, { opacity: 1 }, 260, SALIDA, 180)
+      animar(punto, { opacity: 1 }, 120, "ease", retraso),
+      animar(linea, { clipPath: "inset(0% 0% 0% 0%)" }, 320, SALIDA, retraso),
+      animar(rotulo, { opacity: 1 }, 260, SALIDA, retraso + 180)
     ]);
   }
   function ocultarCota() { cotaInstantanea(false); }
 
-  let actual = 1, turno = 0;
+  let actual = 1, turno = 0, terminado = 0; // terminado = paso que ya quedó completo en pantalla (0 si va a medias)
   function fijar(n) {
     detener();
     const e = reposo(n);
     for (const k in e) poner(capa[k], e[k]);
-    actual = n;
+    piezas(n === 4 && !menos());
+    tapar(n);
+    actual = terminado = n;
     marcar(n, true);
     cotaInstantanea(n === 5);
   }
 
   // Avanza al paso n desde lo que se ve ahora (sirve también para terminar un paso interrumpido)
   function adelante(n, rapido, mio) {
+    terminado = 0;
+    return mover(n, rapido, mio).then(r => { if (mio === turno) terminado = n; return r; });
+  }
+  function mover(n, rapido, mio) {
     if (menos()) {
       const e = reposo(n), t = [];
       ["c2", "c3", "c4", "c5"].forEach(k => { if (capa[k].style.opacity !== e[k].opacity) t.push(animar(capa[k], { opacity: +e[k].opacity }, 150, "ease")); });
       return Promise.all(t).then(() => n === 5 && mio === turno ? mostrarCota() : true);
     }
-    const f = rapido ? .5 : 1;
+    const f = !rapido ? 1 : n === 5 ? .8 : .5; // el desmolde se pide para verlo: casi a su ritmo
     if (n === 2) {
       poner(capa.c2, { opacity: "1" });
       return Promise.all([
@@ -725,23 +774,31 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
       ]);
     }
     if (n === 3) return animar(capa.c3, { clipPath: ESTADO.c3[1].clipPath }, 900 * f, MOVER);
-    if (n === 4) return animar(capa.c4, { clipPath: ESTADO.c4[1].clipPath }, 1300 * f, MOVER);
+    if (n === 4) return animar(capa.c4, { clipPath: ESTADO.c4[1].clipPath }, 1300 * f, MOVER)
+      .then(ok => { if (ok && mio === turno) { piezas(true); tapar(4); } return ok; });
     if (n === 5) {
-      if (!(parseFloat(capa.c5.style.opacity) > 0)) poner(capa.d, { opacity: "1", transform: "translateY(0%)" });
+      if (!(parseFloat(capa.c5.style.opacity) > 0)) piezas(true);
       return Promise.all([
-        animar(capa.c5, { opacity: 1 }, 200, "ease"),
-        animar(capa.d, { transform: "translateY(5%)", opacity: 0 }, 650 * f, SALIDA, 120 * f)
-      ]).then(() => mio === turno ? mostrarCota() : false);
+        animar(capa.c5, { opacity: 1 }, 160 * f, "ease").then(ok => { if (ok && mio === turno) tapar(5); }),
+        soltar("f", 640 * f, 60 * f),
+        soltar("m1", 900 * f, 300 * f),
+        soltar("m2", 900 * f, 440 * f),
+        mostrarCota(1040 * f) // la cota entra mientras sale el último porón
+      ]);
     }
     return Promise.resolve(true);
   }
   // Retrocede del paso n al n-1, por el mismo camino por el que llegó
   function atras(n) {
+    terminado = 0;
     if (n === 5) ocultarCota();
     if (menos()) { const k = { 2: "c2", 3: "c3", 4: "c4", 5: "c5" }[n]; return animar(capa[k], { opacity: 0 }, 150, "ease"); }
-    if (n === 5) return animar(capa.d, { transform: "translateY(0%)", opacity: 1 }, 300, SALIDA)
-      .then(() => animar(capa.c5, { opacity: 0 }, 120, "ease"))
-      .then(() => poner(capa.d, { opacity: "0", transform: "translateY(5%)" }));
+    if (n === 5) {
+      tapar(4);
+      return Promise.all(Object.keys(BAJA).map(k => animar(capa[k], { transform: "translateY(0%)", opacity: 1 }, 320, SALIDA)))
+        .then(r => r.every(Boolean) ? animar(capa.c5, { opacity: 0 }, 120, "ease") : false); // si lo interrumpen, la losa no se borra
+    }
+    if (n === 4) { piezas(false); tapar(0); }
     if (n === 4) return animar(capa.c4, { clipPath: ESTADO.c4[0].clipPath }, 380, SALIDA);
     if (n === 3) return animar(capa.c3, { clipPath: ESTADO.c3[0].clipPath }, 380, SALIDA);
     return Promise.all([
@@ -755,18 +812,19 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
     const mio = ++turno;
     detener();
     marcar(obj, true);
-    if (obj !== 5) ocultarCota();
+    if (obj !== 5 || terminado !== 5) ocultarCota(); // si iba a medias, se vuelve a trazar completa
     if (menos()) { // sin movimiento: un solo fundido de 150 ms hacia el paso elegido
       const e = reposo(obj);
-      actual = obj;
+      piezas(false); tapar(0);
+      actual = terminado = obj;
       await Promise.all(["c2", "c3", "c4", "c5"].map(k => animar(capa[k], { opacity: +e[k].opacity }, 150, "ease")));
       if (obj === 5 && mio === turno) mostrarCota();
       return;
     }
-    if (obj >= actual) await adelante(actual, true, mio);
+    if (obj >= actual && terminado !== actual) await adelante(actual, true, mio); // solo si quedó a medias
     while (mio === turno && actual !== obj) {
       if (obj > actual) { actual++; await adelante(actual, true, mio); }
-      else { await atras(actual); if (mio === turno) actual--; }
+      else { await atras(actual); if (mio === turno) terminado = --actual; }
     }
   }
 
@@ -795,8 +853,8 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
   fijar(1);
   // Arranca cuando los cinco cuadros y las máscaras están decodificados, el titular ya entró y el hero está a la vista
   const decodificar = src => { const im = new Image(); im.src = src; return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
-  const listas = Promise.all($$("img.cuadro", fig).map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())
-    .concat(["/img/losa-mascara-porones.png", "/img/losa-mascara-desmolde.png"].map(decodificar)));
+  const listas = Promise.all($$("img.cuadro, img.pieza", fig).map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())
+    .concat(["/img/losa-mascara-porones.png"].map(decodificar)));
   const entrada = new Promise(r => setTimeout(r, 1000)); // la columna clara termina de abrirse
   const enVista = new Promise(r => {
     if (!("IntersectionObserver" in window)) return r();

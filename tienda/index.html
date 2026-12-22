@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilos.css?v=20261221i">
+<link rel="stylesheet" href="/estilos.css?v=20261222a">
 </head>
 <body>
 
@@ -76,8 +76,8 @@
       <div class="marco-productos"><div class="rejilla-productos" id="productos">
         <!-- Tarjetas estáticas para buscadores. Si cambias un producto, cámbialo también en PRODUCTOS de app.js. -->
         <article class="producto" id="bloque-madre" data-cat="bloque" data-id="bloque-madre">
-          <div class="visual">
-            <img src="/img/tienda-bloque-madre.jpg" srcset="/img/tienda-bloque-madre-480.jpg 480w, /img/tienda-bloque-madre.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Bloque de icopor blanco de forma rectangular" loading="lazy" decoding="async">
+          <div class="visual bloque3d" data-bloque="bloque-madre">
+            <img src="/img/icopor-bloque-madre.jpg" srcset="/img/icopor-bloque-madre-480.jpg 480w, /img/icopor-bloque-madre.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Bloque de icopor blanco de forma rectangular" loading="lazy" decoding="async">
             <span class="insignia">2 × 1 × 0,6 m</span>
           </div>
           <div class="info">
@@ -99,8 +99,8 @@
           </div>
         </article>
         <article class="producto" id="lamina" data-cat="lamina" data-id="lamina">
-          <div class="visual">
-            <img src="/img/tienda-lamina.jpg" srcset="/img/tienda-lamina-480.jpg 480w, /img/tienda-lamina.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Láminas de icopor de varios espesores apiladas en escalera" loading="lazy" decoding="async">
+          <div class="visual bloque3d" data-bloque="lamina">
+            <img src="/img/icopor-laminas.jpg" srcset="/img/icopor-laminas-480.jpg 480w, /img/icopor-laminas.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Pila de láminas de icopor de 2 a 30 cm de espesor" loading="lazy" decoding="async">
             <span class="insignia">2 × 1 m</span>
           </div>
           <div class="info">
@@ -122,8 +122,8 @@
           </div>
         </article>
         <article class="producto" id="lamina-medida" data-cat="lamina" data-id="lamina-medida">
-          <div class="visual">
-            <img src="/img/tienda-lamina-medida.jpg" srcset="/img/tienda-lamina-medida-480.jpg 480w, /img/tienda-lamina-medida.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Pila de láminas de icopor cortadas a la medida" loading="lazy" decoding="async">
+          <div class="visual bloque3d" data-bloque="lamina-medida">
+            <img src="/img/icopor-lamina-medida.jpg" srcset="/img/icopor-lamina-medida-480.jpg 480w, /img/icopor-lamina-medida.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Láminas de icopor cortadas en tres tamaños" loading="lazy" decoding="async">
             <span class="insignia">A la medida</span>
           </div>
           <div class="info">
@@ -154,8 +154,8 @@
           </div>
         </article>
         <article class="producto" id="bloque-medida" data-cat="bloque" data-id="bloque-medida">
-          <div class="visual">
-            <img src="/img/tienda-bloque-medida.jpg" srcset="/img/tienda-bloque-medida-480.jpg 480w, /img/tienda-bloque-medida.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Bloques de icopor de distintos tamaños" loading="lazy" decoding="async">
+          <div class="visual bloque3d" data-bloque="bloque-medida">
+            <img src="/img/icopor-bloque-medida.jpg" srcset="/img/icopor-bloque-medida-480.jpg 480w, /img/icopor-bloque-medida.jpg 800w" sizes="(min-width: 1101px) 300px, (min-width: 641px) 48vw, 100vw" width="800" height="800" alt="Bloques de icopor de distintos tamaños" loading="lazy" decoding="async">
             <span class="insignia">A la medida</span>
           </div>
           <div class="info">
@@ -251,6 +251,7 @@
 </a>
 
 
-<script src="/app.js?v=20261221i" defer></script>
+<script src="/app.js?v=20261222a" defer></script>
+<script src="/bloques3d.js?v=20261222a" defer></script>
 </body>
 </html>

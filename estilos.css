@@ -114,7 +114,15 @@ section { scroll-margin-top: calc(var(--alto-barra) + 8px); }
 .lienzo { position: relative; aspect-ratio: 1488 / 942; overflow: hidden; background: var(--gris); }
 .cuadro { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .c2 { -webkit-mask: url("img/losa-mascara-porones.png") 0 0 / 100% 100% no-repeat; mask: url("img/losa-mascara-porones.png") 0 0 / 100% 100% no-repeat; }
-.c4b { opacity: 0; -webkit-mask: url("img/losa-mascara-desmolde.png") 0 0 / 100% 100% no-repeat; mask: url("img/losa-mascara-desmolde.png") 0 0 / 100% 100% no-repeat; }
+/* Piezas del desmolde: la formaleta y los dos módulos de porón, cada uno en su propia capa. El recorte (fijo) de cada
+   grupo es el hueco de la losa más todo lo que queda por debajo de ella: por ahí salen las piezas */
+.desmolde { position: absolute; inset: 0; pointer-events: none; }
+.desmolde-1 { clip-path: polygon(0.00% 52.44%, 8.60% 57.32%, 8.60% 42.04%, 31.85% 55.20%, 31.85% 70.59%, 64.85% 89.49%, 100.00% 49.26%, 100.00% 100.00%, 0.00% 100.00%); }
+.desmolde-2 { clip-path: polygon(0.00% 52.44%, 36.69% 73.46%, 36.69% 58.07%, 59.88% 71.13%, 59.88% 86.73%, 64.85% 89.49%, 100.00% 49.26%, 100.00% 100.00%, 0.00% 100.00%); }
+.pieza { position: absolute; height: auto; max-width: none; opacity: 0; }
+.pz-formaleta { left: 3.763%; top: 44.374%; width: 91.667%; }
+.pz-poron-1 { left: 8.468%; top: 19.639%; width: 50.134%; }
+.pz-poron-2 { left: 36.559%; top: 35.669%; width: 50.134%; }
 /* Estado inicial (paso 1) solo cuando hay JS y movimiento; sin JS o con reduced-motion se ve la losa nervada */
 @media (prefers-reduced-motion: no-preference) {
   .js .c2 { clip-path: inset(0% 0% 100% 0%); transform: translateY(-4%); }
@@ -1213,3 +1221,70 @@ h2.titular span { font-weight: 450; font-stretch: 100%; letter-spacing: -0.01em;
 @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
   .panel-menu, .con-panel.abierto .panel-menu { transform: none; transition: opacity 120ms linear, visibility 0s; }
 }
+
+/* ===== Títulos con movimiento (22 dic 2026) =====
+   Cuatro títulos de la portada se animan una sola vez al entrar en vista, y cada uno hace lo que dice:
+   «aligerar» sube sin peso, «plano» se levanta de estar acostado y «losa» cae, las obras se desmoldan hacia abajo,
+   y la marca fabrica (sube), lleva (entra de lado) e instala (cae). app.js pone .por-ver solo en los que están por
+   debajo de la pantalla y .vista al llegar a ellos: sin JS o con reduced-motion el título se ve completo desde el inicio.
+   Solo transform, opacity y clip-path: el texto nunca cambia de tamaño ni de línea */
+.titular .w, .t-marca .w { display: inline-block; font-weight: inherit; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .por-ver .w, .titular.por-ver > span { opacity: 0; }
+  .por-ver.vista .w, .titular.por-ver.vista > span { opacity: 1; }
+  .titular.vista > span { animation: entrar 620ms var(--ease-out) 420ms both; --sube: 10px; }
+  .vista .w { animation: entrar 520ms var(--ease-out) both; --sube: .35em; animation-delay: calc(var(--n, 0) * 45ms); }
+  .t-aligerar.vista .sube { animation: aligerar 1300ms cubic-bezier(.22, 1, .36, 1) 160ms both; }
+  .t-plano.vista .alza { transform-origin: 50% 88%; animation: alzar 820ms cubic-bezier(.35, 0, .2, 1) 120ms both; }
+  .t-plano.vista .cae { transform-origin: 50% 100%; animation: caer 620ms linear 600ms both; }
+  .t-plano.vista > span { animation-delay: 900ms; }
+  .t-obras.vista .w { animation: desmoldar 640ms var(--ease-out) both; animation-delay: calc(var(--n, 0) * 80ms); }
+  .t-marca.vista .w { animation-duration: 560ms; }
+  .t-marca.vista .w:nth-child(2) { animation: llevar 640ms var(--ease-out) 300ms both; }
+  .t-marca.vista .w:nth-child(3) { transform-origin: 50% 100%; animation: instalar 520ms linear 640ms both; }
+}
+@keyframes aligerar { 0% { opacity: 0; transform: translateY(.5em); } 45% { opacity: 1; transform: translateY(-.16em); } 70% { transform: translateY(-.12em); } 100% { opacity: 1; transform: none; } }
+@keyframes alzar { 0% { opacity: 0; transform: perspective(9em) rotateX(84deg); } 25% { opacity: 1; } 100% { opacity: 1; transform: perspective(9em) rotateX(0deg); } }
+@keyframes desmoldar { from { opacity: 1; transform: translateY(-105%); clip-path: inset(105% -5% -20% -5%); } to { opacity: 1; transform: none; clip-path: inset(0% -5% -20% -5%); } }
+@keyframes llevar { from { opacity: 0; transform: translateX(-1.4em); } }
+@keyframes instalar { 0% { opacity: 0; transform: translateY(-.26em); animation-timing-function: cubic-bezier(.55, 0, 1, .45); } 45% { opacity: 1; transform: none; animation-timing-function: ease-out; } 62% { transform: scale(1.015, .95); animation-timing-function: ease-in-out; } 100% { opacity: 1; transform: none; } }
+
+/* ===== Bloques de icopor en 3D (22 dic 2026) =====
+   Reemplazan las fotos de la tienda. La imagen fija es la misma vista del visor: se ve sin JS o sin WebGL, y el lienzo
+   la cubre cuando está listo. La imagen sigue en la página (con su alt) para lectores de pantalla y buscadores */
+.bloque3d { position: relative; display: block; width: 100%; background: #EEEDE9; }
+.bloque3d .lienzo3d { position: absolute; left: 0; top: 0; width: 100%; height: 100%; visibility: hidden; }
+.bloque3d.con-3d .lienzo3d { visibility: visible; }
+.bloque3d.con-3d img { opacity: 0; }
+.girable .lienzo3d { cursor: grab; touch-action: pan-y; }
+.girando .lienzo3d { cursor: grabbing; }
+.pista-giro { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--radio); background: rgba(255, 255, 255, .8); color: #5C5C55; pointer-events: none; opacity: 0; transition: opacity 200ms var(--ease-ui); }
+.con-3d .pista-giro { opacity: 1; }
+.con-3d.girado .pista-giro { opacity: 0; }
+
+/* ===== «Del plano a la losa» en 3D (22 dic 2026) =====
+   proceso3d.js pone el lienzo encima de la imagen fija y marca en la lista el paso que está ocurriendo */
+.losa3d { background: #191918; }
+.losa3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: filter 140ms ease; }
+.losa3d canvas.salta { filter: brightness(0); }
+.losa3d img { transition: opacity 400ms ease; }
+.losa3d.lista img { opacity: 0; }
+.losa3d-pausa { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: rgba(11, 11, 11, .72); border: 1px solid #45453F; border-radius: var(--radio); color: var(--tinta); cursor: pointer; transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui); }
+.losa3d-paso { display: none; }
+@media (hover: hover) and (pointer: fine) { .losa3d-pausa:hover { background: #0B0B0B; border-color: #77776E; } }
+.con-proceso3d .paso-sistema { position: relative; cursor: pointer; }
+.con-proceso3d .paso-sistema .num, .con-proceso3d .paso-sistema h3 { transition: color 250ms ease; }
+.con-proceso3d .paso-sistema:not(.actual) .num { color: var(--suave); }
+.con-proceso3d .paso-sistema:not(.actual) h3 { color: var(--texto); }
+@media (hover: hover) and (pointer: fine) { .con-proceso3d .paso-sistema:hover h3 { color: var(--tinta); } }
+.ir-paso { padding: 0; background: none; border: 0; color: inherit; font: inherit; font-stretch: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.avance-paso { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--lima); transform: scaleX(var(--avance, 0)); transform-origin: 0 50%; opacity: 0; transition: opacity 250ms ease; }
+.paso-sistema.actual .avance-paso { opacity: 1; }
+@media (max-width: 900px) {
+  /* La lista queda debajo del panel: el nombre del paso va también dentro de él */
+  .sistema-imagen.losa3d { position: relative; top: auto; aspect-ratio: 4 / 5; max-height: 78svh; width: 100%; }
+  .losa3d-paso { position: absolute; left: 12px; right: 64px; bottom: 12px; display: flex; align-items: center; gap: 10px; min-height: 40px; width: fit-content; max-width: calc(100% - 76px); padding: 6px 14px; overflow: hidden; background: rgba(11, 11, 11, .72); border: 1px solid #45453F; border-radius: var(--radio); color: var(--tinta); font-size: .95rem; font-weight: 650; line-height: 1.2; }
+  .losa3d-paso b { color: var(--lima); }
+  .losa3d-paso::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--lima); transform: scaleX(var(--avance, 0)); transform-origin: 0 50%; }
+}
+.losa3d [hidden] { display: none; }

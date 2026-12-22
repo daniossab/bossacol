@@ -188,7 +188,7 @@ section { scroll-margin-top: calc(var(--alto-barra) + 8px); }
 .por-revelar.revelada .paso-sistema:nth-child(4) { animation-delay: 215ms; }
 .por-revelar.revelada .paso-sistema:nth-child(5) { animation-delay: 255ms; }
 
-/* ===== Momento de marca: la losa en obra vista desde arriba, a pantalla completa =====
+/* ===== Momento de marca: la losa terminada vista desde abajo, a pantalla completa =====
    El texto va en un tablero oscuro apoyado abajo a la izquierda, como la valla de la obra;
    los operarios quedan a la vista a la derecha. */
 .marca-foto { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: var(--e4) 0 var(--e3); background: var(--fondo); border-top: var(--linea); }

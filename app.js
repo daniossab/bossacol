@@ -355,7 +355,7 @@ document.addEventListener("click", e => { if (menu.classList.contains("abierto")
       nombre: "Tienda",
       items: [
         ["/tienda/laminas-de-icopor/", "laminas", "Láminas de icopor", "2,00 × 1,00 m en espesores de 2 a 30 cm"],
-        ["/tienda/#bloque-madre", "bloque", "Bloque madre", "Bloque de 2 × 1 × 0,6 m para corte y fabricación"],
+        ["/tienda/bloques-de-icopor/", "bloque", "Bloques de icopor", "Medidas, densidades y precio por m³"],
         ["/tienda/#lamina-medida", "corte", "Láminas a la medida", "Cortamos la lámina con tus medidas"],
         ["/tienda/#bloque-medida", "medida", "Bloques a la medida", "En densidades de 15, 20 y 30 kg/m³"]
       ],
